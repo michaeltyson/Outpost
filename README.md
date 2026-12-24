@@ -121,6 +121,17 @@ Keep the Mac awake and connected. Start with a working local pairing and an exis
 2. Select the Mac's tunnel address, enter the iPhone's VPN address and choose the provider label. Use the addresses inside the tunnel. Keep Outpost open on the iPhone during **Check connection**. Before pairing, use **Check Mac setup**.
 3. On the iPhone, turn Wi-Fi off, keep the VPN connected and choose **Settings → Remote access → Test connection**. Turn Wi-Fi back on and confirm the Mac reports **Direct Wi-Fi** again with **Prefer direct Wi-Fi** enabled.
 
+## Talk to Codex
+
+Native voice mode is experimental and available by default. Build both the Mac companion and the iPhone app from this checkout. Tap the waveform in a Codex chat or a new draft. The microphone button still dictates text on the phone.
+
+- Voice uses the Mac’s signed-in Codex daemon for setup. The iPhone sends audio directly to OpenAI over WebRTC. The conversation can use your thread and workspace context. Your unsent draft stays unsent.
+- **Mute** silences outgoing speech while you listen. **End voice call** closes audio. Use the separate task stop button to interrupt coding work. Approvals stay in the chat.
+- Stay in the chat with Outpost in the foreground. Leaving the chat, disconnecting a headset or losing the connection can end the call. Tap the waveform to start again.
+- If setup fails, check microphone access, Mac connectivity and whether the network permits WebRTC. A Desktop-only mirror or a thread in use by another voice session may need to be reopened on the phone. OpenCode chats do not support Codex voice.
+
+The [implementation and verification plan](Docs/codex-voice-mode.md) lists the remaining device checks.
+
 ## Relocate a project folder
 
 After moving or renaming a folder on your Mac, wait for its chats to finish. On the phone, press and hold the old sidebar folder, choose **Relocate Folder…**, open the new location and tap **Use**. Check both paths and tap **Relocate**.
