@@ -1009,7 +1009,8 @@ struct NewChatDraftView: View {
         SidebarThreadGrouping.makeProjectChoices(
             from: codex.threads,
             projectlessRootPaths: projectlessChatRootPaths,
-            projects: codex.projects
+            projects: codex.projects,
+            removedProjectRoots: codex.removedProjectRoots
         )
     }
 

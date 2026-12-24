@@ -40,6 +40,19 @@ final class SidebarThreadGroupingTests: XCTestCase {
         XCTAssertEqual(SidebarThreadGrouping.makeProjectChoices(from: [], projects: projects).count, 3)
     }
 
+    func testRemovedFolderKeepsChatsWithoutRecreatingProject() {
+        let old = makeThread(id: "old", updatedAt: Date(), cwd: "/removed")
+        var assigned = makeThread(id: "assigned", updatedAt: Date(), cwd: "/removed")
+        assigned.metadata = ["codexProjectId": .string("deleted")]
+        let other = makeThread(id: "other", updatedAt: Date(), cwd: "/other")
+        let threads = [old, assigned, other]
+        let groups = SidebarThreadGrouping.makeGroups(from: threads, removedProjectRoots: ["/removed"])
+        XCTAssertEqual(groups.map(\.label), ["other", "Chats"])
+        XCTAssertEqual(Set(groups.last?.threads.map(\.id) ?? []), ["old", "assigned"])
+        let choices = SidebarThreadGrouping.makeProjectChoices(from: threads, removedProjectRoots: ["/removed"])
+        XCTAssertEqual(choices.map(\.projectPath), ["/other"])
+    }
+
     func testMakeGroupsPartitionsLiveThreadsByProjectPath() {
         let now = Date(timeIntervalSince1970: 1_700_000_000)
         let threads = [

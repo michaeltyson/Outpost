@@ -94,7 +94,7 @@ struct SidebarProjectSectionHeader: View {
             })
         }
         if let onRemoveProject {
-            children.append(UIAction(title: "Remove from Codex Projects", image: UIImage(systemName: "folder.badge.minus"),
+            children.append(UIAction(title: group.project == nil ? "Hide Folder" : "Remove from Codex Projects", image: UIImage(systemName: "folder.badge.minus"),
                                      attributes: .destructive) { _ in onRemoveProject() })
         }
         if let onManageWorktrees {

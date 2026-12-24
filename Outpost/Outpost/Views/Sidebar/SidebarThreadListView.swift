@@ -107,7 +107,7 @@ struct SidebarThreadListView<SyncStatus: View>: View {
                 updateProject { try await codex.removeProject(project) }
             }
         } message: { project in
-            Text("Remove “\(project.name)” from Codex on this Mac? The folder stays on disk. Existing chats may still appear under the folder name.")
+            Text("Remove “\(project.name)” from Codex on this Mac? The folder stays on disk. Existing chats are kept.")
         }
         .alert("Project Update Failed", isPresented: .init(get: { projectError != nil }, set: { if !$0 { projectError = nil } })) {
             Button("OK") {}
@@ -411,6 +411,16 @@ struct SidebarThreadListView<SyncStatus: View>: View {
         }
     }
 
+    private func removalAction(for group: SidebarThreadGroup) -> (() -> Void)? {
+        guard isConnected, !isFiltering else { return nil }
+        if let project = group.project {
+            return { removalTarget = project }
+        }
+        guard let path = group.projectPath, !group.isThreadSection,
+              !codex.projects.contains(where: { $0.roots.contains(path) }) else { return nil }
+        return { codex.removedProjectRoots.insert(path) }
+    }
+
     private func projectHeader(_ group: SidebarThreadGroup, isExpanded: Bool) -> some View {
         SidebarProjectSectionHeader(
             group: group,
@@ -428,9 +438,7 @@ struct SidebarThreadListView<SyncStatus: View>: View {
                     renameTarget = project
                 }
             } : nil,
-            onRemoveProject: isConnected ? group.project.map { project in
-                { removalTarget = project }
-            } : nil,
+            onRemoveProject: removalAction(for: group),
             onArchive: group.kind == .project && group.project == nil ? onArchiveProjectGroup.map { handler in { handler(group) } } : nil,
             onDelete: group.kind == .project && group.project == nil ? onDeleteProjectGroup.map { handler in { handler(group) } } : nil,
             onManageWorktrees: group.kind == .project && group.iconSystemName != "outpost.worktree"

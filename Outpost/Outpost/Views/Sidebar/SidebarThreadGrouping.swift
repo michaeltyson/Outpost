@@ -119,11 +119,13 @@ enum SidebarThreadGrouping {
         projectlessRootPaths: [String] = [],
         runBadgeStateByThreadID: [String: CodexThreadRunBadgeState] = [:],
         projects: [CodexProject] = [],
+        removedProjectRoots: Set<String> = [],
         now _: Date = Date(),
         calendar _: Calendar = .current
     ) -> [SidebarThreadGroup] {
         var groups: [SidebarThreadGroup] = []
-        let scopedThreads = threadsForScope(scope, from: threads, projectlessRootPaths: projectlessRootPaths)
+        let scopedThreads = threadsForScope(scope, from: threads, projectlessRootPaths: projectlessRootPaths,
+            removedProjectRoots: removedProjectRoots, projects: projects)
         let nativePins = scopedThreads.filter(\.isDesktopPin).sorted {
             ($0.metadata?["desktopPinOrder"]?.intValue ?? Int.max)
                 < ($1.metadata?["desktopPinOrder"]?.intValue ?? Int.max)
@@ -146,8 +148,10 @@ enum SidebarThreadGrouping {
 
         switch scope {
         case .all:
-            let projectThreads = threadsForScope(.projects, from: scopedThreads, projectlessRootPaths: projectlessRootPaths)
-            let chatThreads = threadsForScope(.chats, from: scopedThreads, projectlessRootPaths: projectlessRootPaths)
+            let projectThreads = threadsForScope(.projects, from: scopedThreads, projectlessRootPaths: projectlessRootPaths,
+                removedProjectRoots: removedProjectRoots, projects: projects)
+            let chatThreads = threadsForScope(.chats, from: scopedThreads, projectlessRootPaths: projectlessRootPaths,
+                removedProjectRoots: removedProjectRoots, projects: projects)
             groups.append(contentsOf: makeProjectGroups(
                 from: projectThreads,
                 projects: projects,
@@ -187,15 +191,19 @@ enum SidebarThreadGrouping {
     static func threadsForScope(
         _ scope: SidebarThreadGroupingScope,
         from threads: [CodexThread],
-        projectlessRootPaths: [String] = []
+        projectlessRootPaths: [String] = [],
+        removedProjectRoots: Set<String> = [],
+        projects: [CodexProject] = []
     ) -> [CodexThread] {
-        switch scope {
-        case .all:
-            return threads
-        case .projects:
-            return threads.filter { !isRootlessChatThread($0, projectlessRootPaths: projectlessRootPaths) }
-        case .chats:
-            return threads.filter { isRootlessChatThread($0, projectlessRootPaths: projectlessRootPaths) }
+        guard scope != .all else { return threads }
+        let activeIDs = Set(projects.map(\.id))
+        return threads.filter { thread in
+            let removed = !removedProjectRoots.isEmpty && thread.threadSection == nil
+                && (thread.projectGroupPath.map(removedProjectRoots.contains) == true
+                    || thread.normalizedProjectPath.map(removedProjectRoots.contains) == true)
+                && thread.metadata?["codexProjectId"]?.stringValue.map(activeIDs.contains) != true
+            let chat = removed || isRootlessChatThread(thread, projectlessRootPaths: projectlessRootPaths)
+            return scope == .chats ? chat : !chat
         }
     }
 
@@ -219,12 +227,14 @@ enum SidebarThreadGrouping {
     static func makeProjectChoices(
         from threads: [CodexThread],
         projectlessRootPaths: [String] = [],
-        projects: [CodexProject] = []
+        projects: [CodexProject] = [],
+        removedProjectRoots: Set<String> = []
     ) -> [SidebarProjectChoice] {
         makeProjectGroups(from: threadsForScope(
             .projects,
             from: threads,
-            projectlessRootPaths: projectlessRootPaths
+            projectlessRootPaths: projectlessRootPaths,
+            removedProjectRoots: removedProjectRoots, projects: projects
         ), projects: projects).sorted { $0.sortDate > $1.sortDate }.compactMap { group in
             guard let projectPath = group.projectPath else {
                 return nil

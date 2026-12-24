@@ -129,6 +129,7 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
             .task(id: [codex.currentMacScopedPersistenceDeviceId ?? "", String(codex.isConnected)]) {
                 await codex.refreshProjects()
             }
+            .onChange(of: codex.removedProjectRoots) { _, _ in rebuildGroupedThreads() }
             .onChange(of: codex.projects) { _, _ in rebuildGroupedThreads() }
             .onChange(of: codex.threads) { _, _ in
                 debugSidebarLog(
@@ -470,7 +471,8 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
             includeEmptyChats: query.isEmpty,
             projectlessRootPaths: projectlessChatRootPaths,
             runBadgeStateByThreadID: runBadges,
-            projects: query.isEmpty ? codex.projects : []
+            projects: query.isEmpty ? codex.projects : [],
+            removedProjectRoots: codex.removedProjectRoots
         )
         recentThreads = query.isEmpty ? SidebarThreadGrouping.recentThreads(in: groupedThreads) : []
         debugSidebarLog(
@@ -488,6 +490,7 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
         var hasher = Hasher()
         hasher.combine(query)
         hasher.combine(codex.projects)
+        hasher.combine(codex.removedProjectRoots)
         hasher.combine(projectlessChatRootPaths)
         hasher.combine(codex.pinnedThreadIDs)
         for thread in source {
@@ -543,7 +546,8 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
         SidebarThreadGrouping.makeProjectChoices(
             from: codex.threads,
             projectlessRootPaths: projectlessChatRootPaths,
-            projects: codex.projects
+            projects: codex.projects,
+            removedProjectRoots: codex.removedProjectRoots
         )
     }
 

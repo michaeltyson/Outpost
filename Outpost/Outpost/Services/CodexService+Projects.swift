@@ -44,6 +44,19 @@ extension CodexService {
         projectCatalogMac == currentMacScopedPersistenceDeviceId ? projectCatalog : []
     }
 
+    // Without this local record, legacy cwd grouping recreates deleted projects.
+    var removedProjectRoots: Set<String> {
+        get {
+            let key = macScopedDefaultsKey("removedProjectRoots")
+            return removedRootsByMacKey[key] ?? Set(defaults.stringArray(forKey: key) ?? [])
+        }
+        set {
+            let key = macScopedDefaultsKey("removedProjectRoots")
+            defaults.set(newValue.sorted(), forKey: key)
+            removedRootsByMacKey[key] = newValue
+        }
+    }
+
     // Older servers can still provide a folder sidebar from thread/list alone.
     func refreshProjects() async {
         guard isConnected else { return }
@@ -64,6 +77,9 @@ extension CodexService {
                 if let token = cursor.stringValue, seen.insert(token).inserted { continue }
                 break
             } while true
+            let removed = removedProjectRoots
+            let remaining = removed.subtracting(result.flatMap(\.roots))
+            if remaining != removed { removedProjectRoots = remaining }
             projectCatalogMac = mac
             projectCatalog = CodexProject.visibleProjects(result)
         } catch {
@@ -89,7 +105,13 @@ extension CodexService {
     }
 
     func removeProject(_ project: CodexProject) async throws {
-        try await changeProject("project/delete", ["projectId": .string(project.id)])
+        let mac = currentMacScopedPersistenceDeviceId
+        _ = try await sendRequest(method: "project/delete", params: .object(["projectId": .string(project.id)]))
+        guard mac == currentMacScopedPersistenceDeviceId else { throw CancellationError() }
+        let otherRoots = projects.filter { $0.id != project.id }.flatMap(\.roots)
+        removedProjectRoots.formUnion(Set(project.roots).subtracting(otherRoots))
+        projectCatalog.removeAll { $0.id == project.id }
+        await refreshProjects()
     }
 
     func moveProject(_ project: CodexProject, before next: CodexProject?) async throws {
