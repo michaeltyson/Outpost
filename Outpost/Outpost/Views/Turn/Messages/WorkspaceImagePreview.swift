@@ -622,7 +622,35 @@ private struct WorkspaceTextFileViewerScreen: View {
     @Binding var sourcePreference: Bool?
     @State private var loadedPreview = false
     @State private var loadedSource = false
-    @State private var markdown: PreparsedMarkdown?
+    @State private var sections: [ReaderSection] = []
+
+    private struct ReaderSection: Identifiable {
+        let id: Int
+        let title: String?
+        let markdown: PreparsedMarkdown
+
+        // Use parsed, top-level headings so fenced examples never enter the outline.
+        static func split(_ value: AttributedString) -> [Self] {
+            var result: [Self] = []
+            var start = value.startIndex
+            var title: String?
+            func append(until end: AttributedString.Index) {
+                guard start < end else { return }
+                let slice = AttributedString(value[start..<end])
+                result.append(Self(id: result.count, title: title,
+                                   markdown: PreparsedMarkdown(value: slice, revision: UUID().uuidString)))
+            }
+            for (intent, range) in value.runs[\.presentationIntent] {
+                guard let intent, intent.components.count == 1,
+                      case .header = intent.components[0].kind else { continue }
+                append(until: range.lowerBound)
+                start = range.lowerBound
+                title = String(value[range].characters)
+            }
+            append(until: value.endIndex)
+            return result
+        }
+    }
     @State private var previewFailed = false
     let onDismiss: () -> Void
     let onDownload: () -> Void
@@ -642,18 +670,20 @@ private struct WorkspaceTextFileViewerScreen: View {
         file.content ?? ""
     }
 
+    @State private var hidden = false
+    @State private var findRequested = false
+    @State private var destination: Int?
+    @AppStorage("fileViewer.wrap") private var wrap = false
+    @AppStorage("fileViewer.size") private var size = 15
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.dynamicTypeSize) private var dynamicType
+
     var body: some View {
-        NavigationStack {
-            VStack(alignment: .leading, spacing: 0) {
-                if supportsPreview {
-                    Picker("Display mode", selection: Binding(get: { showsSource }, set: { sourcePreference = $0 })) {
-                        Text("Preview").tag(false)
-                        Text("Source").tag(true)
-                    }
-                    .pickerStyle(.segmented)
-                    .frame(maxWidth: 320)
-                    .padding(.horizontal)
-                    .padding(.vertical, 6)
+        GeometryReader { geometry in
+            VStack(spacing: 0) {
+                if !hidden || voiceOver {
+                    toolbar(wide: geometry.size.width >= 580 && !dynamicType.isAccessibilitySize)
+                        .transition(.move(edge: .top).combined(with: .opacity))
                 }
                 ZStack {
                     if supportsPreview && (!showsSource || loadedPreview) {
@@ -667,7 +697,8 @@ private struct WorkspaceTextFileViewerScreen: View {
                         WorkspaceRunestoneCodeFileView(
                             content: content,
                             fileName: file.fileName,
-                            colorScheme: colorScheme
+                            colorScheme: colorScheme,
+                            wrap: wrap, size: size, findRequested: $findRequested
                         )
                         .onAppear { loadedSource = true }
                         .opacity(showsSource ? 1 : 0)
@@ -676,40 +707,103 @@ private struct WorkspaceTextFileViewerScreen: View {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { gesture in
+                    let delta = gesture.translation
+                    guard abs(delta.height) > max(36, abs(delta.width)), !voiceOver else { return }
+                    withAnimation(.easeOut(duration: 0.2)) { hidden = delta.height < 0 }
+                })
+                .simultaneousGesture(TapGesture().onEnded {
+                    if hidden { withAnimation { hidden = false } }
+                })
                 .ignoresSafeArea(edges: .bottom)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(Color(WorkspaceRunestoneTheme.backgroundUIColor(for: colorScheme)))
-            .navigationBarTitleDisplayMode(.inline)
-            .adaptiveNavigationBar()
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { onDismiss() }
-                }
-                ToolbarItem(placement: .principal) {
-                    WorkspaceTextFilePreviewToolbarTitle(file: file)
-                }
-                ToolbarItemGroup(placement: .confirmationAction) {
-                    Button("File Information", systemImage: "info.circle") { showsInfo = true }
-                        .popover(isPresented: $showsInfo) {
-                            ScrollView { WorkspaceTextFilePreviewHeader(file: file) }
-                                .scrollBounceBehavior(.basedOnSize)
-                                .frame(idealHeight: 200, maxHeight: 320)
-                                .padding()
-                                .frame(idealWidth: 360)
-                                .presentationCompactAdaptation(.popover)
-                        }
-                    Menu {
-                        Button("Copy Source", systemImage: "doc.on.doc", action: copyFileContents)
-                        Button("Download Original", systemImage: "arrow.down.doc", action: onDownload)
-                        Button("Reload File", systemImage: "arrow.clockwise", action: onReload)
-                    } label: {
-                        Image(systemName: isShowingCopiedConfirmation ? "checkmark" : "ellipsis.circle")
-                    }
-                    .accessibilityLabel("File Actions")
-                }
-            }
             .onDisappear { copyResetTask?.cancel() }
+        }
+    }
+
+    private func toolbar(wide: Bool) -> some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 10) {
+                Button(action: onDismiss) {
+                    Image(systemName: "xmark")
+                        .frame(width: 44, height: 44)
+                        .contentShape(Circle())
+                }
+                .adaptiveGlass(in: Circle())
+                .accessibilityLabel("Close")
+                Spacer(minLength: 0)
+                WorkspaceTextFilePreviewToolbarTitle(file: file)
+                Spacer(minLength: 0)
+                if wide && supportsPreview {
+                    modePicker
+                    Spacer(minLength: 0)
+                }
+                if !showsSource && sections.contains(where: { $0.title != nil }) {
+                    Menu {
+                        ForEach(sections) { section in
+                            if let title = section.title {
+                                Button(title) { destination = section.id }
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "list.bullet").frame(width: 44, height: 44)
+                    }
+                    .adaptiveGlass(in: Circle())
+                    .accessibilityLabel("Document Outline")
+                }
+                actions
+            }
+            if !wide && supportsPreview { modePicker }
+        }
+        .foregroundStyle(.primary)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(.ultraThinMaterial)
+    }
+
+    private var modePicker: some View {
+        Picker("Display mode", selection: Binding(get: { showsSource }, set: { sourcePreference = $0 })) {
+            Text("Preview").tag(false)
+            Text("Source").tag(true)
+        }
+        .pickerStyle(.segmented)
+        .frame(maxWidth: 260)
+    }
+
+    private var actions: some View {
+        Menu {
+            Button("Find in Source", systemImage: "magnifyingglass") {
+                sourcePreference = true
+                findRequested = true
+            }
+            Button("Copy Contents", systemImage: "doc.on.doc", action: copyFileContents)
+            ShareLink("Share Text", item: content)
+            Button("Open or Save Original…", systemImage: "arrow.down.doc", action: onDownload)
+            Section {
+                ControlGroup {
+                    Button("Smaller", systemImage: "textformat.size.smaller") { size -= 1 }.disabled(size <= 11)
+                    Button("Reset Size (\(size) pt)") { size = 15 }
+                    Button("Larger", systemImage: "textformat.size.larger") { size += 1 }.disabled(size >= 26)
+                } label: { Label("Text Size", systemImage: "textformat.size") }
+                .menuActionDismissBehavior(.disabled)
+                if showsSource { Toggle("Word Wrap", isOn: $wrap) }
+            }
+            Button("File Information", systemImage: "info.circle") { showsInfo = true }
+            Button("Reload File", systemImage: "arrow.clockwise", action: onReload)
+        } label: {
+            Image(systemName: isShowingCopiedConfirmation ? "checkmark" : "ellipsis")
+                .frame(width: 44, height: 44)
+        }
+        .adaptiveGlass(in: Circle())
+        .accessibilityLabel("File Actions")
+        .popover(isPresented: $showsInfo) {
+            ScrollView { WorkspaceTextFilePreviewHeader(file: file) }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(idealHeight: 200, maxHeight: 320)
+                .padding()
+                .frame(idealWidth: 360)
+                .presentationCompactAdaptation(.popover)
         }
     }
 
@@ -724,7 +818,7 @@ private struct WorkspaceTextFileViewerScreen: View {
     @ViewBuilder
     private var documentPreview: some View {
         if documentLanguage == "html" {
-            WorkspaceStaticWebView(html: WorkspaceStaticWebView.document(content)) {
+            WorkspaceStaticWebView(html: WorkspaceStaticWebView.document(content), zoom: CGFloat(size) / 15) {
                 previewFailed = true
             }
             .background(Color.white)
@@ -734,26 +828,40 @@ private struct WorkspaceTextFileViewerScreen: View {
     }
 
     private var markdownPreview: some View {
-        ScrollView {
-            if let markdown {
-                MarkdownTextView(
-                    preparsed: markdown,
-                    profile: .assistantProse,
-                    enablesSelection: true,
-                    constrainsToAvailableWidth: true,
-                    usesScrollableCodeBlocks: true
-                )
-                .frame(maxWidth: 760, alignment: .leading)
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    ForEach(sections) { section in
+                        MarkdownTextView(
+                            preparsed: section.markdown,
+                            profile: .assistantProse,
+                            enablesSelection: true,
+                            constrainsToAvailableWidth: true,
+                            usesScrollableCodeBlocks: true,
+                            readerSize: CGFloat(size)
+                        )
+                        .id(section.id)
+                    }
+                }
+                .frame(maxWidth: 680, alignment: .leading)
                 .padding(20)
                 .frame(maxWidth: .infinity)
+                .background(Color.clear.contentShape(Rectangle()).onTapGesture {
+                    if !hidden { withAnimation { hidden = true } }
+                })
+            }
+            .onChange(of: destination) { _, id in
+                guard let id else { return }
+                proxy.scrollTo(id, anchor: .top)
+                destination = nil
             }
         }
-        .background(Color(uiColor: .systemBackground))
+        .background(colorScheme == .dark ? Color(white: 0.075) : Color(uiColor: .systemBackground))
         .task(id: content) {
             // Parse the original file without chat-specific link and heading rewrites.
             do {
                 let value = try UncachedMarkdownParser.shared.attributedString(for: content)
-                markdown = PreparsedMarkdown(value: value, revision: content)
+                sections = ReaderSection.split(value)
             } catch {
                 previewFailed = true
             }
@@ -833,6 +941,7 @@ private struct WorkspaceSVGFilePreviewScreen: View {
 
 private struct WorkspaceStaticWebView: UIViewRepresentable {
     let html: String
+    var zoom: CGFloat = 1
     var onFailure: () -> Void = {}
 
     // Install restrictions before any file markup can initiate subresource loads.
@@ -862,6 +971,7 @@ private struct WorkspaceStaticWebView: UIViewRepresentable {
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
+        webView.pageZoom = zoom
         guard context.coordinator.loadedHTML != html else { return }
         context.coordinator.loadedHTML = html
         context.coordinator.prepareForHTMLLoad()
@@ -1167,6 +1277,10 @@ private struct WorkspaceRunestoneCodeFileView: UIViewRepresentable {
     let fileName: String
     let colorScheme: ColorScheme
 
+    let wrap: Bool
+    let size: Int
+    @Binding var findRequested: Bool
+
     private static let highlightedTextMaxUTF8Bytes = 512 * 1024
 
     func makeCoordinator() -> Coordinator {
@@ -1212,8 +1326,20 @@ private struct WorkspaceRunestoneCodeFileView: UIViewRepresentable {
     }
 
     func updateUIView(_ view: UIScrollView, context: Context) {
+        if findRequested {
+            DispatchQueue.main.async {
+                guard findRequested, view.window != nil else { return }
+                findRequested = false
+                let interaction = (view as? UITextView)?.findInteraction ?? (view as? TextView)?.findInteraction
+                interaction?.presentFindNavigator(showingReplace: false)
+            }
+        }
         if let plain = view as? UITextView {
-            let theme = WorkspaceRunestoneTheme(colorScheme: colorScheme)
+            if plain.textContainer.widthTracksTextView != wrap {
+                plain.textContainer.widthTracksTextView = wrap
+                if !wrap { plain.textContainer.size.width = .greatestFiniteMagnitude }
+            }
+            let theme = WorkspaceRunestoneTheme(colorScheme: colorScheme, size: size)
             plain.font = theme.font
             plain.textColor = theme.textColor
             plain.backgroundColor = WorkspaceRunestoneTheme.backgroundUIColor(for: colorScheme)
@@ -1234,7 +1360,7 @@ private struct WorkspaceRunestoneCodeFileView: UIViewRepresentable {
         let signature = Coordinator.Signature(
             content: renderedContent,
             languageID: languageID,
-            isDark: colorScheme == .dark
+            isDark: colorScheme == .dark, size: size
         )
 
         guard context.coordinator.signature != signature else {
@@ -1242,7 +1368,7 @@ private struct WorkspaceRunestoneCodeFileView: UIViewRepresentable {
         }
 
         context.coordinator.signature = signature
-        let theme = WorkspaceRunestoneTheme(colorScheme: colorScheme)
+        let theme = WorkspaceRunestoneTheme(colorScheme: colorScheme, size: size)
         let language = shouldSyntaxHighlight ? WorkspaceRunestoneLanguageResolver.language(for: fileName) : nil
         if let language {
             uiView.setState(TextViewState(text: renderedContent, theme: theme, language: language))
@@ -1256,7 +1382,7 @@ private struct WorkspaceRunestoneCodeFileView: UIViewRepresentable {
         textView.isSelectable = true
         textView.showLineNumbers = true
         textView.lineSelectionDisplayType = .line
-        textView.isLineWrappingEnabled = false
+        textView.isLineWrappingEnabled = wrap
         textView.lineHeightMultiplier = 1.22
         textView.textContainerInset = UIEdgeInsets(top: 14, left: 10, bottom: 14, right: 18)
         textView.backgroundColor = WorkspaceRunestoneTheme.backgroundUIColor(for: colorScheme)
@@ -1291,6 +1417,7 @@ private struct WorkspaceRunestoneCodeFileView: UIViewRepresentable {
             let content: String
             let languageID: String
             let isDark: Bool
+            let size: Int
         }
     }
 }
@@ -1362,12 +1489,15 @@ private enum WorkspaceRunestoneLanguageResolver {
 private final class WorkspaceRunestoneTheme: Runestone.Theme {
     private let isDark: Bool
 
-    init(colorScheme: ColorScheme) {
+    private let size: Int
+
+    init(colorScheme: ColorScheme, size: Int) {
+        self.size = size
         isDark = colorScheme == .dark
     }
 
     var font: UIFont {
-        AppFont.monoUIFont(size: 13, textStyle: .caption1)
+        AppFont.monoUIFont(size: CGFloat(size - 2), textStyle: .caption1)
     }
 
     var textColor: UIColor {

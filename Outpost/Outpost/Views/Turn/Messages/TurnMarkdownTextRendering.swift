@@ -168,6 +168,7 @@ struct MarkdownTextView: View {
     var constrainsToAvailableWidth: Bool = false
     var usesCaches: Bool = true
     var usesScrollableCodeBlocks: Bool = false
+    var readerSize: CGFloat?
     // Overrides the accent-derived link color, e.g. inside tinted user bubbles
     // where the accent palette can match the bubble background.
     var linkColor: Color? = nil
@@ -197,7 +198,8 @@ struct MarkdownTextView: View {
         // inside the timeline do not compete with the sidebar swipe gesture or let
         // the chat feel like a pannable canvas. Modal detail views can opt into scroll.
         let baseView = StructuredText(resolved.markup, parser: resolved.parser)
-            .font(AppFont.body())
+            .font(readerSize.map { Font(AppFont.uiFont(size: $0)) } ?? AppFont.body())
+            .remodex.listItemSpacing(.fontScaled(top: readerSize == nil ? 0.25 : 0.4))
             .remodex.codeBlockStyle(
                 MonospacedCodeBlockStyle(
                     document:{ try? resolved.parser.attributedString(for:resolved.markup) },
@@ -251,7 +253,15 @@ struct MarkdownTextView: View {
     // Inline code keeps RemodexTextKit's default metrics but takes the app mono face explicitly
     // (see `MonospacedCodeBlockStyle` for why the derived `.monospaced()` font is not enough).
     private var markdownInlineStyle: InlineStyle {
-        MarkdownCodeInlineStyle.applying(codeFont: AppFont.mono(.body), to: markdownBaseInlineStyle)
+        if let readerSize {
+            return markdownBaseInlineStyle.code(
+                .font(AppFont.mono(size: readerSize)),
+                .fontScale(0.94),
+                .foregroundColor(Color.primary),
+                .backgroundColor(Color.primary.opacity(0.09))
+            )
+        }
+        return MarkdownCodeInlineStyle.applying(codeFont: AppFont.mono(.body), to: markdownBaseInlineStyle)
     }
 
     // Everything except the code font, so headings can restate it at their own scale.
