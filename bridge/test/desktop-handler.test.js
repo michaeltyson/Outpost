@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-handler.test.js
 // Purpose: Verifies explicit desktop opening routing and errors for desktop bridge methods.
 // Layer: Unit test

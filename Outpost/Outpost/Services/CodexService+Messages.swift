@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Messages.swift
 // Purpose: Owns per-thread message timelines, streaming merge logic, and persistence.
 // Layer: Service

@@ -1,4 +1,5 @@
 // !$*UTF8*$!
+// Modified by Michael Tyson for Outpost.
 {
 	archiveVersion = 1;
 	classes = {

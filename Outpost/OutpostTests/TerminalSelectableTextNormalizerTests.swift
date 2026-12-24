@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalSelectableTextNormalizerTests.swift
 // Purpose: Verifies selectable terminal text cleanup preserves visible grid content.
 // Layer: Unit Test

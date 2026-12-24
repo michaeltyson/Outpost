@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostIcon.swift
 // Purpose: Resolves Outpost-specific icons to bundled custom assets with SF Symbol fallback.
 // Layer: View Utility

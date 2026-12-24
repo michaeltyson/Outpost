@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OpenSourceBadge.swift
 // Purpose: Tappable open-source GitHub badge used across onboarding and about screens.
 // Layer: View Component

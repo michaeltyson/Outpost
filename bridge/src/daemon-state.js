@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: daemon-state.js
 // Purpose: Persists macOS service config/runtime state outside the repo for the launchd bridge flow.
 // Layer: CLI helper

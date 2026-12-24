@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SettingsConnectionCard.swift
 // Purpose: Presents paired-computer connection state and connection actions.
 // Layer: Settings UI component

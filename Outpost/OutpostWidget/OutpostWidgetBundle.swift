@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostWidgetBundle.swift
 // Purpose: Entry point for the Outpost widget extension. Bundles together the
 //          Lock Screen accessory widget and the iOS 18 Control Center

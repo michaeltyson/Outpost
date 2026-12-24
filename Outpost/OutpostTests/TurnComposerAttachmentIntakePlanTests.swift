@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnComposerAttachmentIntakePlanTests.swift
 // Purpose: Verifies attachment slot limiting and overflow behavior for the refactored composer.
 // Layer: Unit Test

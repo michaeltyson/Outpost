@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-handler.js
 // Purpose: Handles opening desktop chats, display wake, bridge update, and preference RPCs for Codex.app.
 // Layer: Bridge handler

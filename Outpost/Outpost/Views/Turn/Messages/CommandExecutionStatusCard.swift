@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CommandExecutionStatusCard.swift
 // Purpose: Shows a command execution row plus optional workspace image preview affordance.
 // Layer: View Component

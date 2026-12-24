@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: DesktopHandoffServiceTests.swift
 // Purpose: Verifies desktop open and display-wake requests use the bridge RPC contract.
 // Layer: Unit Test

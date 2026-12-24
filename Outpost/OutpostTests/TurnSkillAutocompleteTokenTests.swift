@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnSkillAutocompleteTokenTests.swift
 // Purpose: Verifies trailing `$` and `/` token parsing and replacement for skill autocomplete.
 // Layer: Unit Test

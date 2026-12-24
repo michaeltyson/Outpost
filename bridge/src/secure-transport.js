@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: secure-transport.js
 // Purpose: Owns the bridge-side E2EE handshake, envelope crypto, and reconnect catch-up buffer.
 // Layer: CLI helper

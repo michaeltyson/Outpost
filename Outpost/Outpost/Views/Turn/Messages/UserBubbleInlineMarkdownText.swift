@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: UserBubbleInlineMarkdownText.swift
 // Purpose: Renders lightweight inline markdown inside user prompt bubbles.
 // Layer: View Support

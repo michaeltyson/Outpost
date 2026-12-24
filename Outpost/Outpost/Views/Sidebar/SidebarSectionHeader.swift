@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarSectionHeader.swift
 // Purpose: Shared section-header shell for sidebar groups (Pinned, Project,
 //          rootless Chats). Centralizes leading icon + label + trailing slot

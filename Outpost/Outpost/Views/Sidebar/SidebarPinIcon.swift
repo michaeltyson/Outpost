@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarPinIcon.swift
 // Purpose: Single pin glyph reused by the Pinned section header and by every
 //          pinned thread row so asset, size and weight stay in sync across

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OnboardingView.swift
 // Purpose: Split onboarding flow — swipeable pages with fixed bottom bar.
 // Layer: View

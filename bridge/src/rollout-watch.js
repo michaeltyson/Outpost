@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: rollout-watch.js
 // Purpose: Shared rollout-file lookup/watch helpers for CLI inspection, desktop refresh, and usage fallbacks.
 // Layer: CLI helper

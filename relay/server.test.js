@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: server.test.js
 // Purpose: Verifies relay HTTP protections, health output, and websocket session routing.
 // Layer: Unit test

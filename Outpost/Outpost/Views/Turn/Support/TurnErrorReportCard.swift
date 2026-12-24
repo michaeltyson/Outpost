@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnErrorReportCard.swift
 // Purpose: Shows composer-adjacent errors as dismissible report cards instead of raw red footer text.
 // Layer: View Component

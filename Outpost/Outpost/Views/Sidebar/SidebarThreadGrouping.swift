@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadGrouping.swift
 // Purpose: Produces a global Activity list or sidebar groups by project path
 //          (`cwd`) and rootless chat scope while excluding archived chats.

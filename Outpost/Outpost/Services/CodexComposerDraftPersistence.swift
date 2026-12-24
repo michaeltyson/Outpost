@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexComposerDraftPersistence.swift
 // Purpose: Persists unsent per-thread composer drafts, including local image payloads.
 // Layer: Service Persistence

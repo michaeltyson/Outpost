@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: StructuredUserInputCardView.swift
 // Purpose: Self-contained plan-mode question card, independent of CodexService for easy preview.
 // Layer: View Component

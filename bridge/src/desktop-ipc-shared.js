@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-ipc-shared.js
 // Purpose: Shared primitives for the Codex Desktop IPC modules (framing, socket path, envelopes, JSON helpers).
 // Layer: CLI helper

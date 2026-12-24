@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: UserMessageParserTests.swift
 // Purpose: Verifies leading user-message file mentions keep full filenames, including spaces.
 // Layer: Unit Test

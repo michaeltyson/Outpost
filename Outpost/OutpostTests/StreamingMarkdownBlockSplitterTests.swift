@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: StreamingMarkdownBlockSplitterTests.swift
 // Purpose: Guards the settled/active split invariants the streaming incremental path relies on.
 // Layer: Unit Test

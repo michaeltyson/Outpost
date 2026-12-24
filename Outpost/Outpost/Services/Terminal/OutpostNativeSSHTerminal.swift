@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostNativeSSHTerminal.swift
 // Purpose: Owns the phone-side SSH client and bridges raw TTY bytes to Ghostty.
 // Layer: Service

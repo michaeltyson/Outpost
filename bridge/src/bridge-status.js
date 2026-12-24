@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: bridge-status.js
 // Purpose: Owns bridge status publishing and stale-relay heartbeat downgrades.
 // Layer: CLI service helper

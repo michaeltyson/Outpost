@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadContextMenu.swift
 // Purpose: Shared `UIMenu` builder for the thread-row long-press surfaces in
 //          the sidebar and the Archived Chats screen. Each action is

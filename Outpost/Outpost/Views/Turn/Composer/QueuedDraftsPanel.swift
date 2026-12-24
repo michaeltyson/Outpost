@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: QueuedDraftsPanel.swift
 // Purpose: Shows queued prompts and per-message actions above the composer.
 

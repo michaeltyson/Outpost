@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexSecureTransportModels.swift
 // Purpose: Defines the wire payloads, device trust records, and crypto helpers for Outpost E2EE.
 // Layer: Service support

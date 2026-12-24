@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OnboardingFeaturesPage.swift
 // Purpose: Compact feature highlights page shown after the welcome splash.
 // Layer: View

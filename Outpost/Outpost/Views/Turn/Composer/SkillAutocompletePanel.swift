@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SkillAutocompletePanel.swift
 // Purpose: Autocomplete dropdown for $- and /-skill mentions.
 // Layer: View Component

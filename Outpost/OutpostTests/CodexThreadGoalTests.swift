@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexThreadGoalTests.swift
 // Purpose: Locks in the thread/goal/set wire encoding (omit vs null vs value) and error mapping.
 // Layer: Unit Test

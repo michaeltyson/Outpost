@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: notifications-handler.js
 // Purpose: Intercepts notifications/push/* bridge RPCs and forwards device registration to the configured push service.
 // Layer: Bridge handler

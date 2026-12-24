@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexApprovalResponsePayloadTests.swift
 // Purpose: Verifies approval replies match each app-server approval response shape.
 // Layer: Unit Test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexThreadGitControlScopeTests.swift
 // Purpose: Verifies live repo write controls stay visible for every repo-bound root chat.
 // Layer: Unit Test

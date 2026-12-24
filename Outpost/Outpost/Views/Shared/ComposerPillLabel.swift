@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ComposerPillLabel.swift
 // Purpose: Shared capsule "pill" used by composer-adjacent menus (runtime picker,
 //          git branch selector, ...) so icon + text + chevron sizing stays in sync.

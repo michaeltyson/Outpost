@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: codex-cli-bootstrap.js
 // Purpose: Detects, installs, and updates the global Codex CLI with transparent logs for Outpost installs and startup flows.
 // Layer: CLI helper

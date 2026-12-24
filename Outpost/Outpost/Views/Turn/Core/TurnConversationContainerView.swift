@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnConversationContainerView.swift
 // Purpose: Composes the turn timeline, empty state, composer slot, and top overlays into one focused container.
 // Layer: View Component

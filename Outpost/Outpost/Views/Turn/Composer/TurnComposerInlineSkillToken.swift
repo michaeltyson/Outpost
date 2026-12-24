@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnComposerInlineSkillToken.swift
 // Purpose: Bridges canonical skill-token text to atomic attributed runs in the composer.
 // Layer: View Support

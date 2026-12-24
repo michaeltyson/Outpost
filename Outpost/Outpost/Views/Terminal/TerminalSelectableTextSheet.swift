@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalSelectableTextSheet.swift
 // Purpose: Presents the visible terminal text as plain text with classic iOS selection.
 // Layer: View Component

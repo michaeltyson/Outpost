@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexThreadProjectRoutingTests.swift
 // Purpose: Verifies same-thread project rebind behavior for managed worktree handoff flows.
 // Layer: Unit Test

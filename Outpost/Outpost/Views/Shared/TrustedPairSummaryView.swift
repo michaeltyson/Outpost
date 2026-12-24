@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TrustedPairSummaryView.swift
 // Purpose: Compact summary card for the currently connected or remembered Mac pair.
 // Layer: View

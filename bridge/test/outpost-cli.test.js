@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: outpost-cli.test.js
 // Purpose: Verifies the public CLI exposes version, service control, and machine-readable status output.
 // Layer: Integration-lite test

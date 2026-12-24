@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SettingsCommandReferenceCard.swift
 // Purpose: Sheet with local Outpost CLI commands for pairing and bridge management.
 // Layer: Settings UI component

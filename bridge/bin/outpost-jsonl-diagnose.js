@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by Michael Tyson for Outpost.
 // FILE: outpost-jsonl-diagnose.js
 // Purpose: Standalone diagnostic for Codex session JSONL history parsing.
 

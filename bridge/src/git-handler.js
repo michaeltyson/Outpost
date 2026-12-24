@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: git-handler.js
 // Purpose: Intercepts git/* JSON-RPC methods and executes git commands locally on the Mac.
 // Layer: Bridge handler

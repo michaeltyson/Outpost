@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarRunBadgePerformanceTests.swift
 // Purpose: Benchmarks sidebar run-badge state derivation (clock + CPU) for large thread lists.
 // Layer: Unit Test (Performance)

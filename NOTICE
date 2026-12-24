@@ -1,0 +1,11 @@
+Outpost
+Based on Remodex by Emanuele Di Pietro and contributors.
+Copyright 2025–2026 Emanuele Di Pietro
+https://github.com/Emanuele-web04/remodex/tree/c06dcb16a7059603a41e26a2cb4a81b6d4b5514d
+
+Michael Tyson modified the upstream software for Outpost, including the
+Apple apps, local bridge, relay, build configuration and documentation.
+The Swift package resolution file was regenerated for the modified project:
+Outpost/Outpost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+Third-party licences and credits are in Outpost/Outpost/Resources/Licenses/.

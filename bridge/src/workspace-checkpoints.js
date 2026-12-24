@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: workspace-checkpoints.js
 // Purpose: Captures, diffs, and restores hidden Git checkpoints for turn-scoped undo.
 // Layer: Bridge workspace support

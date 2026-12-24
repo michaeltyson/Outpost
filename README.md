@@ -9,6 +9,8 @@ Use Codex on your Mac from your iPhone. Start a task at your desk, follow the ch
 
 Install Outpost on your Mac and iPhone, then scan a QR code to pair them over Wi-Fi. You can add [remote access](#use-outpost-away-from-home) with an existing VPN or [open a terminal](#use-the-terminal) in a project's working folder.
 
+Outpost is an independent fork of [Remodex](https://github.com/Emanuele-web04/remodex), created by Emanuele Di Pietro. I’m grateful to Emanuele and the original contributors for the foundation they built.
+
 There's no Outpost account or subscription. Codex still uses your own sign-in, provider and usage limits.
 
 ![Outpost in landscape with a project sidebar and a Codex conversation about offline trail maps](Docs/outpost-preview.png)
@@ -33,8 +35,8 @@ Paste this prompt into Codex on your Mac. If you haven’t cloned the repository
 
 ```text
 Help me install Outpost on this Mac and my iPhone. If we're already in
-the Outpost checkout, use it. Otherwise, ask me for the GitHub URL of
-the Outpost repository and clone it for me. Verify that the checkout is Outpost.
+the Outpost checkout, use it. Otherwise, clone the repository from
+https://github.com/michaeltyson/Outpost.git and use that checkout.
 
 Read AGENTS.md and the manual install section of README.md. Check the
 prerequisites and look for an existing bridge or companion app.
@@ -51,10 +53,10 @@ and pairing codes private. Help me verify a live chat over direct Wi-Fi.
 
 ## Install manually
 
-On GitHub, choose **Code → HTTPS** and copy the clone URL. In Terminal, run these commands, replacing `REPOSITORY_URL` with that URL. If you already have a Git checkout, start in its root directory.
+Clone Outpost in Terminal. If you already have a checkout, start in its root directory and skip this step.
 
 ```sh
-git clone REPOSITORY_URL Outpost
+git clone https://github.com/michaeltyson/Outpost.git
 cd Outpost
 ```
 
@@ -141,6 +143,6 @@ Want to adapt Outpost for your own installation? See the [architecture and local
 
 ## License and attribution
 
-Outpost is an independently maintained fork of [Remodex](https://github.com/Emanuele-web04/remodex), copyright 2025–2026 Emanuele Di Pietro. The project is distributed under the [Apache License 2.0](LICENSE). This fork changes the app identity, artwork, signing configuration and local setup, and adds VPN routing and a resumable terminal.
+The original software is copyright 2025–2026 Emanuele Di Pietro. Michael Tyson modified it for Outpost. See the [modification notices](NOTICE). The project is distributed under the [Apache License 2.0](LICENSE). This fork changes the app identity, artwork, signing configuration and local setup, and adds VPN routing and a resumable terminal.
 
 The [upstream snapshot](https://github.com/Emanuele-web04/remodex/tree/c06dcb16a7059603a41e26a2cb4a81b6d4b5514d) is the starting point for this fork. Bundled third-party components retain their own licences. See the [licences and icon credits](Outpost/Outpost/Resources/Licenses/) for Ghostty, Mermaid, Geist, JetBrains Mono and the icon sets.

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnFileChangeSummaryParserTests.swift
 // Purpose: Verifies file-change parsing deduplicates repeated file entries and exposes stable dedupe keys.
 // Layer: Unit Test

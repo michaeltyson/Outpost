@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostLockScreenWidget.swift
 // Purpose: Lock Screen / Always-On accessory widget that surfaces the Outpost
 //          filled logo. Tapping the widget launches Outpost on the host

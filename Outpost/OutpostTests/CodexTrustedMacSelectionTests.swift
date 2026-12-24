@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexTrustedMacSelectionTests.swift
 // Purpose: Verifies the app uses an explicit current trusted Mac instead of implicit recency fallback.
 // Layer: Unit Test

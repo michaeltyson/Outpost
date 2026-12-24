@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: BridgeControlService.swift
 // Purpose: Wraps the Outpost shell commands so the menu bar app can detect the global CLI and control the bridge.
 // Layer: Companion app service

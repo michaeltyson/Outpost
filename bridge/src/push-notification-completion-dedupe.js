@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: push-notification-completion-dedupe.js
 // Purpose: Persists bounded successful completion identities and guards in-flight sends.
 // Layer: Bridge helper

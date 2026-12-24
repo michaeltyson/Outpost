@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Transport.swift
 // Purpose: Outbound JSON-RPC transport and pending-response coordination.
 // Layer: Service

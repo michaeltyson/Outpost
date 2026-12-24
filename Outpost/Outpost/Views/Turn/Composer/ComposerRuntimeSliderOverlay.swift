@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ComposerRuntimeSliderOverlay.swift
 // Purpose: Runtime picker popped over the chat from the composer's model pill.
 //          The app blurs behind it (material backdrop) while the keyboard stays

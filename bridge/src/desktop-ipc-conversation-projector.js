@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-ipc-conversation-projector.js
 // Purpose: Projects Codex Desktop IPC conversation snapshots into app-server-style live notifications.
 // Layer: CLI helper

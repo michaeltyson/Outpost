@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: daemon-state.test.js
 // Purpose: Verifies daemon config/runtime persistence helpers for the macOS launchd bridge flow.
 // Layer: Unit test

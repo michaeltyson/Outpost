@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarFloatingSettingsButton.swift
 // Purpose: Floating shortcuts used to open top-level sidebar destinations.
 // Layer: View Component

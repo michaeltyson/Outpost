@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostMenuBarApp.swift
 // Purpose: Entry point for the macOS companion that turns the existing bridge CLI into a menu bar control center.
 // Layer: Companion app

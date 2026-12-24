@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnFileChangeSummaryViews.swift
 // Purpose: Renders inline and turn-end file-change summaries in the timeline.
 // Layer: View Component

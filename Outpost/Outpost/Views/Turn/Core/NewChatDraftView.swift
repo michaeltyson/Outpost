@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: NewChatDraftView.swift
 // Purpose: Compose-first New Chat surface that lets users pick a local folder
 //          before the first send creates the real runtime thread.

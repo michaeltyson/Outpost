@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: UserAttachmentViews.swift
 // Purpose: Renders user image attachments in timeline rows and resolves preview images.
 // Layer: Turn UI component

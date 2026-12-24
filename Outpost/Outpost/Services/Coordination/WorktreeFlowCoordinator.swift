@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: WorktreeFlowCoordinator.swift
 // Purpose: Centralizes Local/Worktree chat start, handoff, and fork flows behind one domain coordinator.
 // Layer: Service Coordination

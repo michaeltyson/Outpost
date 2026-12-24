@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+ThreadFork.swift
 // Purpose: Owns native thread fork requests and keeps conversation branching separate from handoff/worktree routing.
 // Layer: Service

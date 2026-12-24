@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ThinkingSystemBlock.swift
 // Purpose: Renders compact assistant reasoning rows and disclosure sections.
 // Layer: View Component

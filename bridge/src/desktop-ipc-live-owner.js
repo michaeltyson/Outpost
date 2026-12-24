@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-ipc-live-owner.js
 // Purpose: Exposes bridge-owned Codex app-server streams to Codex Desktop/VSCode over the local IPC bus.
 // Layer: CLI helper

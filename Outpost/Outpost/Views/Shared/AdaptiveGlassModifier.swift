@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AdaptiveGlassModifier.swift
 // Purpose: Centralizes Liquid Glass availability, user preference, and fallback styling.
 //          Covers the glass material, button styles, navigation bar / toolbar item

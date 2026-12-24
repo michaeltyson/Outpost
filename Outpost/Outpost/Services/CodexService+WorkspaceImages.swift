@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+WorkspaceImages.swift
 // Purpose: Fetches local workspace files and images through the paired Mac bridge on demand.
 // Layer: Service extension

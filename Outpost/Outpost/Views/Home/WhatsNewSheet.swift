@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: WhatsNewSheet.swift
 // Purpose: Lightweight root sheet that summarizes one release's notable improvements.
 // Layer: View

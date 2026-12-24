@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexServiceIncomingRunIndicatorTests.swift
 // Purpose: Verifies sidebar run badge transitions (running/ready/failed) from app-server events.
 // Layer: Unit Test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: FileChangeStatusCapsule.swift
 // Purpose: Renders compact right-aligned Liquid Glass capsules for file-change activity.
 // Layer: View Component

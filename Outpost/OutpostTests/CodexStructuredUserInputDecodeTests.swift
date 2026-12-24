@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexStructuredUserInputDecodeTests.swift
 // Purpose: Verifies history/live decoders reconstruct `$skill` tokens from structured input items.
 // Layer: Unit Test

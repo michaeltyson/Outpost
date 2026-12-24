@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+IncomingPlanMode.swift
 // Purpose: Handles plan-mode notifications and structured user-input requests.
 // Layer: Service

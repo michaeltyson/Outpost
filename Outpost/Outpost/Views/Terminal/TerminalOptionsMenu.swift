@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalOptionsMenu.swift
 // Purpose: Encapsulates terminal status, clipboard, session, font-size, and connection actions.
 // Layer: View Component

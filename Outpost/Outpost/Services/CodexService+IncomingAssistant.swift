@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+IncomingAssistant.swift
 // Purpose: Handles assistant-specific incoming events (delta/start/completed) and identity normalization.
 // Layer: Service

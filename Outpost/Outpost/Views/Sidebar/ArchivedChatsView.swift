@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ArchivedChatsView.swift
 // Purpose: Displays locally archived chats from Settings with unarchive and delete actions.
 // Layer: Settings View

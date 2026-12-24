@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: bridge.js
 // Purpose: Runs Codex locally, bridges relay traffic, and coordinates Desktop IPC.
 // Layer: CLI service

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarLocalFolderBrowserSheet.swift
 // Purpose: Presents Mac-local folder browsing/creation for starting project-scoped chats.
 // Layer: View

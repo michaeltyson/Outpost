@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: GitActionsService.swift
 // Purpose: Executes git operations via bridge JSON-RPC over the existing WebSocket.
 // Layer: Service

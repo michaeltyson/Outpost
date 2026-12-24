@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexGitWriterModelTests.swift
 // Purpose: Verifies Git writer model fallback and persistence stay independent from runtime chat defaults.
 // Layer: Unit Test

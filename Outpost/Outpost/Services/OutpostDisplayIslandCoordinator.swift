@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostDisplayIslandCoordinator.swift
 // Purpose: Owns Outpost Live Activity state, coalescing, and expiration.
 // Layer: Service

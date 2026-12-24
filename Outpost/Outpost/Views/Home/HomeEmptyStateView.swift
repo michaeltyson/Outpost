@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: HomeEmptyStateView.swift
 // Purpose: Minimal splash screen with branding and live connection status.
 // Layer: View

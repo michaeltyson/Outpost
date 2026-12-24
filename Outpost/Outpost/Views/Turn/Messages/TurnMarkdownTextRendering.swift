@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnMarkdownTextRendering.swift
 // Purpose: Core markdown rendering for turn timeline rows (parsers + MarkdownTextView).
 // Layer: Turn UI rendering

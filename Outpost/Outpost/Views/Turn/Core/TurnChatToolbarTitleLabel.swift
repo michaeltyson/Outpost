@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnChatToolbarTitleLabel.swift
 // Purpose: Shared stacked title/subtitle label used by the regular TurnView
 //          toolbar and the New Chat draft toolbar so both surfaces render the

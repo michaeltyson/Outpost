@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-ipc-conversation-projector.test.js
 // Purpose: Unit tests for projecting Desktop conversationState into mobile app-server notifications.
 // Layer: Unit test

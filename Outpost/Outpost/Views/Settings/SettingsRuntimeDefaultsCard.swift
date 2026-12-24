@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SettingsRuntimeDefaultsCard.swift
 // Purpose: Presents default model, reasoning, speed, access, and git-writer settings.
 // Layer: Settings UI component

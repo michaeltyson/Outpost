@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: bridge-status.test.js
 // Purpose: Verifies bridge status publisher behavior without loading the full bridge service.
 // Layer: Unit test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ComposerAttachmentTile.swift
 // Purpose: Single image-attachment thumbnail tile with remove button.
 // Layer: View Component

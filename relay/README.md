@@ -1,3 +1,5 @@
+<!-- Modified by Michael Tyson for Outpost. -->
+
 # Outpost relay
 
 The Mac companion runs this relay alongside the bridge. See the [local setup guide](../Docs/self-hosting.md) to run it from source.

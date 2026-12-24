@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: codex-transport.js
 // Purpose: Abstracts the Codex-side transport so the bridge can talk to either a spawned app-server or an existing WebSocket endpoint.
 // Layer: CLI helper

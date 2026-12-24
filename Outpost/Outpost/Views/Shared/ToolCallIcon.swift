@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ToolCallIcon.swift
 // Purpose: Maps a generic tool-activity line to a leading icon.
 // Layer: View Utility

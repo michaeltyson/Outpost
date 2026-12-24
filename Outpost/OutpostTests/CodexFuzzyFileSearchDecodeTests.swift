@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexFuzzyFileSearchDecodeTests.swift
 // Purpose: Verifies fuzzyFileSearch response decoding and path normalization helpers.
 // Layer: Unit Test

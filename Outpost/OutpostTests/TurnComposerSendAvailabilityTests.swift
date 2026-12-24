@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnComposerSendAvailabilityTests.swift
 // Purpose: Locks send-button enable/disable truth table after composer refactor.
 // Layer: Unit Test

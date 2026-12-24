@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnGitSyncAlertTests.swift
 // Purpose: Verifies the guided Git sync alerts map backend repo states to the right user decisions.
 // Layer: Unit Test

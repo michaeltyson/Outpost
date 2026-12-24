@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnMessageComponents.swift
 // Purpose: SwiftUI views for rendering message rows and lightweight timeline banners.
 // Layer: View Components

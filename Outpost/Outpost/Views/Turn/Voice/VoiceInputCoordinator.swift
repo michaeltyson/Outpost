@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 import AVFoundation
 import Combine
 import Speech

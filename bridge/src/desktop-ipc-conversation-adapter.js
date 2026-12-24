@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-ipc-conversation-adapter.js
 // Purpose: Translates app-server JSON-RPC traffic into Codex Desktop's conversationState shape.
 // Layer: CLI helper

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarActivityRowContent.swift
 // Purpose: Two-line Activity row with project context and checkout diff totals.
 // Layer: View Component

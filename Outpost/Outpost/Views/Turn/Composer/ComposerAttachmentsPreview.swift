@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ComposerAttachmentsPreview.swift
 // Purpose: Horizontal scrolling strip of image-attachment tiles.
 // Layer: View Component

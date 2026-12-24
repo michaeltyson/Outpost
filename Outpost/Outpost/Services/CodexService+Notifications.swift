@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Notifications.swift
 // Purpose: Manages local notification permission, background run-completion alerts, and tap routing.
 // Layer: Service

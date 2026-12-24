@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AssistantTurnEndActionsView.swift
 // Purpose: Renders assistant block-end Revert/Commit controls.
 // Layer: View Component

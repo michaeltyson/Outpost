@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadListView.swift
 // Purpose: Renders Activity rows, project/rootless groups, and empty states.
 // Layer: View Component

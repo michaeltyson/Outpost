@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexServiceThreadDisplayPhaseTests.swift
 // Purpose: Verifies thread display gates and pagination state do not regress loading UX.
 // Layer: Unit Test

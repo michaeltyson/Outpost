@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnViewModelGitBranchAlertTests.swift
 // Purpose: Verifies branch-only preflight prompts stay explicit for dirty checkouts and local commits on the default branch.
 // Layer: Unit Test

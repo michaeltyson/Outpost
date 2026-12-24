@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Status.swift
 // Purpose: Fetches and tracks status-sheet data such as ChatGPT rate limits.
 // Layer: Service

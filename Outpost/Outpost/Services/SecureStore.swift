@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SecureStore.swift
 // Purpose: Small Keychain wrapper for sensitive app settings.
 // Layer: Service

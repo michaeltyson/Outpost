@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ComposerAccessModeControl.swift
 // Purpose: Presents the composer access-mode control and its selection popover.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ThreadCompletionBannerView.swift
 // Purpose: Shows reusable in-app toast banners, including thread-completion notifications.
 // Layer: View

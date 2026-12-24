@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ContentView.swift
 // Purpose: Root layout orchestrator — navigation shell, sidebar drawer, and top-level state wiring.
 // Layer: View

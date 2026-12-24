@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadGroupingTests.swift
 // Purpose: Guards sidebar grouping so chats stay partitioned by project path instead of time buckets.
 // Layer: Unit Test

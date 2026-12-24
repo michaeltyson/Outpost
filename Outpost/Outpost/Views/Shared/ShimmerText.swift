@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ShimmerText.swift
 // Purpose: AI-style thinking shimmer — a repeating light wave sweeps across label text.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostTerminalProfileStore.swift
 // Purpose: Persists the SSH terminal profile in Keychain-backed app storage.
 // Layer: Service

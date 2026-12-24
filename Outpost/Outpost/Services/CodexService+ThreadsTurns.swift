@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+ThreadsTurns.swift
 // Purpose: Thread/turn operations exposed to the UI.
 // Layer: Service

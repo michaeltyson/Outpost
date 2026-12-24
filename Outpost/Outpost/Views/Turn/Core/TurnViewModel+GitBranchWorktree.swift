@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnViewModel+GitBranchWorktree.swift
 // Purpose: Isolates branch/worktree routing and preflight flows from the main TurnViewModel file.
 // Layer: View Model Extension

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ComposerControls.swift
 // Purpose: Shared composer chrome (the "+" attachment menu, the mic button,
 //          and the Stop control) used by both the expanded composer bottom bar

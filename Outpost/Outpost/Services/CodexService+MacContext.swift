@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+MacContext.swift
 // Purpose: Loads, saves, and clears Mac-scoped local app state between explicit Mac switches.
 // Layer: Service extension

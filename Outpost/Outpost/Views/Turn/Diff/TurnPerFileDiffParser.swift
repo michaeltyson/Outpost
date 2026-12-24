@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnPerFileDiffParser.swift
 // Purpose: Parses and caches per-file diff chunks for file-change sheets.
 // Layer: View Support

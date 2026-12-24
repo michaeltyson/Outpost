@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalScreen.swift
 // Purpose: Full-page Ghostty SSH terminal route modeled after t3code-mobile's terminal screen.
 // Layer: View

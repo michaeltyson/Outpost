@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostQuickActionCenter.swift
 // Purpose: Publishes Home Screen quick actions and routes selected shortcuts
 //          back into the SwiftUI root.

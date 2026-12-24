@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnTimelineFooter.swift
 // Purpose: Hosts the timeline footer, error affordance and scroll-to-latest control.
 // Layer: View Component

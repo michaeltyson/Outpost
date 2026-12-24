@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: macos-launch-agent.js
 // Purpose: Owns macOS-only launchd install/start/stop/uninstall/status helpers for the background Outpost bridge.
 // Layer: CLI helper

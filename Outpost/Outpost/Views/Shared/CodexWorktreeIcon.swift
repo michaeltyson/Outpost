@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexWorktreeIcon.swift
 // Purpose: Shared fork + worktree icons so branching affordances stay visually aligned across the app.
 // Layer: View Component

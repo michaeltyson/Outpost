@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostControlCenterWidget.swift
 // Purpose: iOS 18 Control Center widget that adds an Outpost quick-launch
 //          button to the Controls Gallery. Tapping the button triggers

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadsLoadingPresentationTests.swift
 // Purpose: Guards sidebar loading presentation so pull-to-refresh does not show a duplicate spinner.
 // Layer: Unit Test

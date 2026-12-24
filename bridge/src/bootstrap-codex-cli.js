@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by Michael Tyson for Outpost.
 // FILE: bootstrap-codex-cli.js
 // Purpose: Runs during global Outpost installs to transparently bootstrap the global Codex CLI.
 // Layer: CLI helper

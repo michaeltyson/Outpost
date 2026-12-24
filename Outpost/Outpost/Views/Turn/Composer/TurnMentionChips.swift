@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnMentionChips.swift
 // Purpose: Single source of truth for mention/action chip UI (composer + timeline).
 // Layer: View Component

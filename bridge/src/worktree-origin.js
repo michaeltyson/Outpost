@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: worktree-origin.js
 // Purpose: Resolves the checkout that owns a Codex-managed worktree so thread rows can be
 //          grouped under their source project instead of a separate look-alike project.

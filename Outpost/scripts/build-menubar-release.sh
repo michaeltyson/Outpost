@@ -35,7 +35,7 @@ runtime="$app/Contents/Resources/runtime"
 mkdir -p "$runtime"
 install -m 755 "$work/$node/bin/node" "$app/Contents/MacOS/node"
 cp "$work/$node/LICENSE" "$runtime/NODE-LICENSE"
-cp LICENSE "$runtime/"
+cp LICENSE NOTICE "$runtime/"
 # Only tracked sources belong in the package. Never include generated private defaults.
 git ls-files -z -- bridge/src bridge/bin 'relay/*.js' \
   ':!relay/*.test.js' ':!bridge/src/private-defaults.json' |

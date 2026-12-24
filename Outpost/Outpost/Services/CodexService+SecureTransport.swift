@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+SecureTransport.swift
 // Purpose: Performs the iPhone-side E2EE handshake, wire control routing, and encrypted envelope handling.
 // Layer: Service

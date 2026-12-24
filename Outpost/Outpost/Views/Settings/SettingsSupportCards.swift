@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SettingsSupportCards.swift
 // Purpose: Settings cards for app information and paired-computer presentation.
 // Layer: Settings UI components

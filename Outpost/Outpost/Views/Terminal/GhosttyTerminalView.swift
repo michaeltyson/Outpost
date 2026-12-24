@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: GhosttyTerminalView.swift
 // Purpose: UIKit-backed Ghostty renderer that turns bridge SSH output into an interactive iOS terminal.
 // Layer: View Infrastructure

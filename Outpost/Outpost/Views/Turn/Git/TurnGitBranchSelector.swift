@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnGitBranchSelector.swift
 // Purpose: Hosts the local branch switcher plus the separate compare-base branch picker.
 // Layer: View Component

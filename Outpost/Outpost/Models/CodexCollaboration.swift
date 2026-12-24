@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexCollaboration.swift
 // Purpose: Shared collaboration-mode and multi-agent models used by composer sends and timeline rendering.
 // Layer: Model

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnSessionDiffSummaryTests.swift
 // Purpose: Verifies chat-level diff totals shown in the toolbar, including push resets.
 // Layer: Unit Test

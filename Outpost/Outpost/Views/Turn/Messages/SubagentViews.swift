@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SubagentViews.swift
 // Purpose: UI components for multi-agent orchestration cards in the timeline.
 // Layer: View Components

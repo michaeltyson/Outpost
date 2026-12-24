@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexServiceCatchupRecoveryTests.swift
 // Purpose: Verifies deferred-history recovery and running-thread catch-up escalation for large or active chats.
 // Layer: Unit Test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnDiffSheet.swift
 // Purpose: Shared diff sheet UI and repo-patch presentation helpers for turn-level change inspection.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexServiceConnectionErrorTests.swift
 // Purpose: Verifies background disconnects stay silent while real connection failures still surface.
 // Layer: Unit Test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: BridgeMenuBarStore.swift
 // Purpose: Owns CLI gating, bridge polling, command execution, and local relay override persistence for the menu bar control center.
 // Layer: Companion app state

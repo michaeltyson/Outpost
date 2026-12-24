@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Terminal.swift
 // Purpose: Starts and controls the on-device SSH terminal session.
 // Layer: Service Extension

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnTimelineView.swift
 // Purpose: Coordinates timeline scrolling, bottom-anchor behavior and render caches.
 // Layer: View Component

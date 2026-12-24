@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostTerminalModels.swift
 // Purpose: Defines the native SSH terminal profile and runtime snapshot models.
 // Layer: Service Model

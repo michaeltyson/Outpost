@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ThinkingDisclosureParserTests.swift
 // Purpose: Verifies compact reasoning summaries are extracted from standalone bold lines.
 // Layer: Unit Test

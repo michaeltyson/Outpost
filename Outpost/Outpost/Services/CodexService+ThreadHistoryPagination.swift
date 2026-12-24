@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+ThreadHistoryPagination.swift
 // Purpose: Owns paginated thread history fetch, cursor state, and older-message reveal helpers.
 // Layer: Service extension

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarConnectionEmptyStatePanel.swift
 // Purpose: Centered connect/reconnect/scan-QR card shown in the sidebar when
 //          the relay session is offline and there are no cached chats.

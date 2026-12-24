@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: UserMessageBubble.swift
 // Purpose: Renders user prompt bubbles, attachment previews, mention chips, and retry/copy actions.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AppMenuPresentation.swift
 // Purpose: Keeps native menu typography and glyphs proportional to Outpost's compact UI.
 // Layer: View Helper

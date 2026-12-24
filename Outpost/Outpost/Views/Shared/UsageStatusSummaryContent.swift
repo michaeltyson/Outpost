@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: UsageStatusSummaryContent.swift
 // Purpose: Shared usage + rate-limit summary used by status, settings, and context popovers.
 // Layer: View Component

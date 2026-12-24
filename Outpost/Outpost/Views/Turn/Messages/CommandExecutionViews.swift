@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CommandExecutionViews.swift
 // Purpose: Inline command execution row, humanizer, and detail sheet.
 // Layer: View Components

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: BridgeControlModels.swift
 // Purpose: Defines the machine-readable bridge snapshot plus the menu-bar-specific CLI/update state models.
 // Layer: Companion app model

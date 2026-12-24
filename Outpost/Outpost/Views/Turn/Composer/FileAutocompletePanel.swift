@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: FileAutocompletePanel.swift
 // Purpose: Autocomplete dropdown for @-file and @-plugin mentions.
 // Layer: View Component

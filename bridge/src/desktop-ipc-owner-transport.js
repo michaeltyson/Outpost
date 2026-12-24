@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-ipc-owner-transport.js
 // Purpose: Framed IPC client and fallback router for the bridge's Desktop stream-owner role.
 // Layer: CLI helper

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnViewModel.swift
 // Purpose: Owns local TurnView state and user actions while keeping UI components lightweight.
 // Layer: View Model

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SkillReferenceFormatterTests.swift
 // Purpose: Verifies renderer-only skill normalization recognizes dedicated skill roots without hijacking project files.
 // Layer: Unit Test

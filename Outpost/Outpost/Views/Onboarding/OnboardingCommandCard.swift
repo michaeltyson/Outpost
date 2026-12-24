@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OnboardingCommandCard.swift
 // Purpose: Copy-able terminal command card for onboarding steps.
 // Layer: View

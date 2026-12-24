@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: codex-cli-bootstrap.test.js
 // Purpose: Verifies Codex CLI bootstrap decisions for install, update, opt-out, and npm-missing flows.
 // Layer: Unit test

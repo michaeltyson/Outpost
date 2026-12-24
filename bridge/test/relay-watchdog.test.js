@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: relay-watchdog.test.js
 // Purpose: Guards relay liveness and heartbeat traffic while the bridge is idle.
 // Layer: Unit test

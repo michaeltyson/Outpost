@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostTerminalPrivateKeyStore.swift
 // Purpose: Stores the phone-side SSH private key material used by the native terminal.
 // Layer: Service

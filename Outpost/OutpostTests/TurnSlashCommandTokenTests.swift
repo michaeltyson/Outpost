@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnSlashCommandTokenTests.swift
 // Purpose: Verifies trailing `/` command parsing for the composer slash menu.
 // Layer: Unit Test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SystemMessageContentView.swift
 // Purpose: Renders non-user/non-assistant prose system message content in timeline rows.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexApprovalStateTests.swift
 // Purpose: Verifies approval requests queue safely, clean up on server resolution, and survive failed replies.
 // Layer: Unit Test

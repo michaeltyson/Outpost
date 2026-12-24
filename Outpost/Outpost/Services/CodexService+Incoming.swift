@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Incoming.swift
 // Purpose: Inbound message decoding and event routing.
 // Layer: Service

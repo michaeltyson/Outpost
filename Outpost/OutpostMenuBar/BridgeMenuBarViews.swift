@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: BridgeMenuBarViews.swift
 // Purpose: Renders the menu bar "control center" UI, including the global-CLI blocker, status cards, relay controls, and action buttons.
 // Layer: Companion app view

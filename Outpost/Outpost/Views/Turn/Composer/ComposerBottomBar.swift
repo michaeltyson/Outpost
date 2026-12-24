@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ComposerBottomBar.swift
 // Purpose: Bottom bar with attachment/runtime/access menus, queue controls, and send button.
 //          The runtime pill only renders the label and reports taps; the

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: rollout-live-mirror.js
 // Purpose: Mirrors desktop-origin rollout activity back into live bridge notifications for iPhone catch-up.
 // Layer: CLI helper

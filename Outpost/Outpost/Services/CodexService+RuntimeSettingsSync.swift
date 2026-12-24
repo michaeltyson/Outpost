@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+RuntimeSettingsSync.swift
 // Purpose: Serializes per-task settings edits and reconciles owner acknowledgements.
 // Layer: Service

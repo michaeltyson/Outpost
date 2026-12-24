@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: secure-transport.test.js
 // Purpose: Verifies the bridge-side E2EE handshake rejects plaintext and round-trips encrypted payloads.
 // Layer: Unit test

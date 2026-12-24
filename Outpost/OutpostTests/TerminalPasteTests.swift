@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalPasteTests.swift
 // Purpose: Verifies terminal paste payloads respect bracketed-paste mode and chunking.
 // Layer: Unit Test

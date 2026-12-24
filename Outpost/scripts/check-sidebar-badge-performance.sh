@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Michael Tyson for Outpost.
 set -euo pipefail
 
 # FILE: check-sidebar-badge-performance.sh

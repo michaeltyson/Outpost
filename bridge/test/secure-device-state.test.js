@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: secure-device-state.test.js
 // Purpose: Verifies canonical bridge-state persistence, migration, and reset behavior.
 // Layer: Unit test

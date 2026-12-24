@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AIChangeSetTests.swift
 // Purpose: Verifies patch parsing and turn-scoped AI change-set finalization for revertable responses.
 // Layer: Unit Test

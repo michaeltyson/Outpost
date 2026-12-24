@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnMessageAccessoryViews.swift
 // Purpose: Shared lightweight controls and labels used by turn message rows.
 // Layer: View Component

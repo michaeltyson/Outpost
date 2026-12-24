@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnGitActionsToolbar.swift
 // Purpose: Encapsulates Git actions toolbar UI for bridge-triggered git operations.
 // Layer: View Component

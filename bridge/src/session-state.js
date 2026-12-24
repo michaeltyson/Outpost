@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: session-state.js
 // Purpose: Persists the latest active Outpost thread so the user can reopen it on the Mac for handoff.
 // Layer: CLI helper

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+RuntimeCompatibility.swift
 // Purpose: Centralizes app-server compatibility fallbacks that can be learned per bridge session.
 // Layer: Service

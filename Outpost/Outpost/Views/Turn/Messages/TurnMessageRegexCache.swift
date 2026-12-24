@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnMessageRegexCache.swift
 // Purpose: Shared regex patterns for turn message parsing and formatting.
 // Layer: Infrastructure

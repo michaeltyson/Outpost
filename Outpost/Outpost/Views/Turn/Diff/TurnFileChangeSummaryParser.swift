@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnFileChangeSummaryParser.swift
 // Purpose: Parses file-change recap prose and fenced diffs into per-file summary entries.
 // Layer: Parser

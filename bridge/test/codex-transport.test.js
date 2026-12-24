@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: codex-transport.test.js
 // Purpose: Verifies endpoint-backed Codex transport only sends after the websocket is open.
 // Layer: Unit test

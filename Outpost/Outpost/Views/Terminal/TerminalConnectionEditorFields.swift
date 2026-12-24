@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalConnectionEditorFields.swift
 // Purpose: Reusable form rows and inputs for the SSH connection editor sheet.
 // Layer: View Component

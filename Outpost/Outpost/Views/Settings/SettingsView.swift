@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SettingsView.swift
 // Purpose: Settings for Local Mode (Codex runs on the paired computer, relay WebSocket).
 // Layer: View

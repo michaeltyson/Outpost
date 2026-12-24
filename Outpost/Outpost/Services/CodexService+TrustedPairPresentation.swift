@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+TrustedPairPresentation.swift
 // Purpose: Derives a compact UI-facing summary for the connected or remembered host pair.
 // Layer: Service extension

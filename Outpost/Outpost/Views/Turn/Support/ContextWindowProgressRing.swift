@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ContextWindowProgressRing.swift
 // Purpose: Compact progress indicator for context window token usage in composer/meta rows.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SlashCommandAutocompletePanel.swift
 // Purpose: Inline slash-command picker for composer actions like Code Review and Fork.
 // Layer: View Component

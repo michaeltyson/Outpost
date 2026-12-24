@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Modified by Michael Tyson for Outpost.
 
 # FILE: run-local-outpost.sh
 # Purpose: Starts a local relay plus the public bridge for OSS and self-host workflows.

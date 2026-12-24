@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: account-status.js
 // Purpose: Converts raw codex account/auth responses into a sanitized status payload for the phone UI.
 // Layer: CLI helper

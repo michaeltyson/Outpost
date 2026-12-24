@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnComposerHostView.swift
 // Purpose: Adapts TurnView state and callbacks into the large TurnComposerView API, including slash-command routing.
 // Layer: View Component

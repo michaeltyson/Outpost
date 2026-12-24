@@ -1,3 +1,5 @@
+<!-- Modified by Michael Tyson for Outpost. -->
+
 # Performance Scripts
 
 The performance guard scripts in `Outpost/scripts` compare fresh XCTest metrics against a JSON baseline file. Baselines are machine- and simulator-sensitive, so they are supplied explicitly instead of checked in as universal truth.

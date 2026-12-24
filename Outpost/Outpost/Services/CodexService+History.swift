@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+History.swift
 // Purpose: Parses thread/read history payloads into normalized timeline messages.
 // Layer: Service

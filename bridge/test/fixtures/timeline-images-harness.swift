@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 import Foundation
 
 // Minimal app-state types; all image parsing and timeline projection use production code.

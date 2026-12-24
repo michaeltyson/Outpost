@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: StreamingInlineMarkupAutoCloserTests.swift
 // Purpose: Guards the virtual-closer rewrites that keep streaming inline markdown flicker-free.
 // Layer: Unit Test

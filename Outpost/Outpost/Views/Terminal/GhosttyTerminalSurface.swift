@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: GhosttyTerminalSurface.swift
 // Purpose: SwiftUI wrapper and theme mapping for the native Ghostty terminal view.
 // Layer: View Infrastructure

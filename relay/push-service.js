@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: push-service.js
 // Purpose: Stores session-scoped APNs registration state and sends completion pushes for relay-hosted Outpost sessions.
 // Layer: Hosted service helper

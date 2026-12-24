@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AssistantTurnEndActionVisibilityTests.swift
 // Purpose: Verifies turn-end git/revert controls stay hidden until the assistant turn is complete.
 // Layer: Unit Test

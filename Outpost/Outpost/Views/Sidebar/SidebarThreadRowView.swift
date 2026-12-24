@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadRowView.swift
 // Purpose: Displays a single sidebar conversation row.
 // Layer: View Component

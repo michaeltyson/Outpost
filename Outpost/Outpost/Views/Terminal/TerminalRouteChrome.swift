@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalRouteChrome.swift
 // Purpose: Navigation title, accessory key bar, and empty-state chrome for the terminal route.
 // Layer: View Component

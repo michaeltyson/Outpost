@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostLaunchIntent.swift
 // Purpose: OpenIntent used by the Control Center quick-launch button to bring
 //          Outpost to the foreground. This file is compiled into both the app

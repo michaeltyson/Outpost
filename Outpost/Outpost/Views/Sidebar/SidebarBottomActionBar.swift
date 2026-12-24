@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarBottomActionBar.swift
 // Purpose: Bottom-anchored sidebar bar. Hosts the Search Chats capsule plus
 //          icon-only Terminal and Chat circles built from the shared

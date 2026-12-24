@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarToolbarIconButton.swift
 // Purpose: Shared visual shell for the icon-only buttons in the sidebar top
 //          toolbar (hamburger, settings, ellipsis menu, ...). Same adaptive

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnViewModelGitBranchWorktreeTests.swift
 // Purpose: Verifies worktree-backed branches are exposed to the UI only when Git reports them as checked out elsewhere.
 // Layer: Unit Test

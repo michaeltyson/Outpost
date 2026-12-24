@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadSourceLabel.swift
 // Purpose: Provenance marker for sidebar rows created by a desktop automation.
 //          Automation forks inherit the origin thread's name, so the fork badge alone

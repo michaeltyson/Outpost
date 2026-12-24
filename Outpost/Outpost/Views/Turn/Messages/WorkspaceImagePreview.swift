@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: WorkspaceImagePreview.swift
 // Purpose: Loads, caches, and presents workspace image/text previews from assistant links.
 // Layer: Turn UI preview service

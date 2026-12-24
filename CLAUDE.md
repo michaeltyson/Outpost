@@ -1,3 +1,5 @@
+<!-- Modified by Michael Tyson for Outpost. -->
+
 # Working on Outpost
 
 Outpost is local-first. See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture and development setup, and [README.md](README.md) for installation.

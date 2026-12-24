@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexServiceImmediateSyncTests.swift
 // Purpose: Verifies immediate thread sync requests collapse to the latest visible thread.
 // Layer: Unit Test

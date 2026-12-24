@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarActionPill.swift
 // Purpose: Shared capsule "pill" used by the sidebar's bottom action bar so
 //          Terminal and Chat (and any future companion action) read as a

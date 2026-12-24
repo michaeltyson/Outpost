@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: GitActionModels.swift
 // Purpose: Data models for git operations executed via the bridge.
 // Layer: Model

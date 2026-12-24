@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: desktop-ipc-live-owner.test.js
 // Purpose: Verifies Outpost-owned Codex streams are exposed to Desktop/VSCode through the local IPC bus.
 // Layer: Unit test

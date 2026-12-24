@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: rollout-watch.test.js
 // Purpose: Verifies rollout token parsing prefers last-turn usage over cumulative session totals.
 // Layer: Unit test

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified by Michael Tyson for Outpost.
 // FILE: outpost.js
 // Purpose: CLI surface for foreground bridge runs, pairing reset, thread resume, and macOS service control.
 // Layer: CLI binary

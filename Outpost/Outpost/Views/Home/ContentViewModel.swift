@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ContentViewModel.swift
 // Purpose: Owns non-visual orchestration logic for the root screen (connection, relay pairing, sync throttling).
 // Layer: ViewModel

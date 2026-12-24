@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: bridge-desktop-ipc-integration.test.js
 // Purpose: Verifies the bridge wires phone-origin replies to Codex Desktop IPC actions.
 // Layer: Integration test

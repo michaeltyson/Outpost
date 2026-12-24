@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalRunningIndicator.swift
 // Purpose: Pending assistant status label with a lightweight shimmer while a block is running.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+WorkspaceCheckpoints.swift
 // Purpose: Talks to the Mac bridge's hidden Git checkpoint API for turn-scoped restore.
 // Layer: Service extension

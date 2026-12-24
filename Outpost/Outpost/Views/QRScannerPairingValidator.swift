@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: QRScannerPairingValidator.swift
 // Purpose: Classifies scanned or pasted pairing payloads so the pairing flow can block outdated computer bridges before reconnecting.
 // Layer: View support

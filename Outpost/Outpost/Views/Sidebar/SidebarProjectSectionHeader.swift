@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarProjectSectionHeader.swift
 // Purpose: Tappable header for a project section. Hosts the project glyph and
 //          label-side expansion chevron on the leading edge and a trailing

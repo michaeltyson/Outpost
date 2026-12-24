@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: account-status.test.js
 // Purpose: Verifies the bridge-side auth snapshot stays sanitized for the phone UI.
 // Layer: Unit test

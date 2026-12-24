@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarSearchField.swift
 // Purpose: Liquid glass search capsule for filtering sidebar threads. While
 //          focused (or while there is text) a trailing glass-circle X button

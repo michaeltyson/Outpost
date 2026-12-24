@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexThreadProvenanceTests.swift
 // Purpose: Verifies that thread provenance (fork origin, session source) survives decoding
 //          in every shape the bridge can send it, and maps to the sidebar's source label.

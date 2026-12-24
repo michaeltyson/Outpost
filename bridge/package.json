@@ -1,4 +1,5 @@
 {
+  "_comment": "Modified by Michael Tyson for Outpost.",
   "name": "outpost",
   "version": "4.0.0",
   "description": "Local bridge between Codex and the Outpost mobile app. Run `outpost up` to start.",

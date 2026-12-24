@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ConnectionRecoveryCard.swift
 // Purpose: Shows compact recovery guidance above the composer using the shared glass accessory style.
 // Layer: View Component

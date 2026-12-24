@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: apns-client.test.js
 // Purpose: Verifies APNs JWT generation uses the JOSE ES256 signature format that APNs expects.
 // Layer: Unit test

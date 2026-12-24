@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnTimelineRenderProjection.swift
 // Purpose: Builds lightweight render items from raw timeline messages.
 // Layer: View Model / Projection

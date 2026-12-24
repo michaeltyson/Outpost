@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnTimelineRows.swift
 // Purpose: Renders timeline row groups and message-row accessories.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalFallbackSurface.swift
 // Purpose: Text-based terminal fallback used when the native Ghostty renderer cannot initialize.
 // Layer: View Component

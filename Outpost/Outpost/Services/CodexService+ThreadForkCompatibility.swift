@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+ThreadForkCompatibility.swift
 // Purpose: Isolates bridge-compatibility upgrade prompts used by native thread forking.
 // Layer: Service

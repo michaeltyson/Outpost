@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AboutOutpostView.swift
 // Purpose: Full-screen guide explaining how Outpost works, styled as a blog page.
 // Layer: View

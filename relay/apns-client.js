@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: apns-client.js
 // Purpose: Sends APNs alert pushes for relay-hosted Outpost notifications using token-based auth.
 // Layer: Hosted service helper

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexThreadRenamePersistenceTests.swift
 // Purpose: Verifies custom sidebar thread names survive app relaunches and are cleaned up on deletion.
 // Layer: Unit Test

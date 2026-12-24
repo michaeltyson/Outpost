@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AppEnvironment.swift
 // Purpose: Centralizes local runtime endpoint and public app config lookups.
 // Layer: Service

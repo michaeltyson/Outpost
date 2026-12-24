@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: workspace-file.test.js
 // Purpose: Verifies bridge-side read-only text file previews stay scoped and size-safe.
 // Layer: Unit test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: index.js
 // Purpose: Small entrypoint wrapper for bridge lifecycle commands.
 // Layer: CLI entry

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: PrimaryCapsuleButton.swift
 // Purpose: Shared full-width CTA used by onboarding-style flows and modal confirmations.
 // Layer: View Component

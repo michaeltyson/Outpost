@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexThreadStartProjectBindingTests.swift
 // Purpose: Verifies thread/start project binding params and cwd fallback behavior.
 // Layer: Unit Test

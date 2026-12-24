@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OnboardingWelcomePage.swift
 // Purpose: Welcome splash — first page of the onboarding flow with hero image.
 // Layer: View

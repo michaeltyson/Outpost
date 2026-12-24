@@ -1,3 +1,5 @@
+<!-- Modified by Michael Tyson for Outpost. -->
+
 # Running Outpost locally
 
 ## What you need

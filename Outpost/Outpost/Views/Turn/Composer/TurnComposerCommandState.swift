@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnComposerCommandState.swift
 // Purpose: Owns slash-command/review/fork state types and pure parsing helpers used by the composer.
 // Layer: View Support

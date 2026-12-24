@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostUITests.swift
 // Purpose: Measures timeline scrolling and streaming append performance on deterministic fixtures.
 // Layer: UI Test

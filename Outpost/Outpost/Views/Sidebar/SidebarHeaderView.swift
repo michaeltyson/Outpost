@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarHeaderView.swift
 // Purpose: Top sidebar bar with a centered brand block — "Outpost" over the
 //          paired computer's name with a live status dot — flanked by two

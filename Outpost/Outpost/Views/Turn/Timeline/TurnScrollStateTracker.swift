@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnScrollStateTracker.swift
 // Purpose: Contains pure rules for bottom-anchor scroll state transitions.
 // Layer: View Helper

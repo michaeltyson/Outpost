@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: workspace-handler.js
 // Purpose: Executes workspace-scoped previews, reads, and patch operations without touching unrelated repo changes.
 // Layer: Bridge handler

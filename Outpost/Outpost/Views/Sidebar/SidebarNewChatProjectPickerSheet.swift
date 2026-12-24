@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarNewChatProjectPickerSheet.swift
 // Purpose: Minimal "Start new chat" sheet that lets the user choose a project or start without one.
 // Layer: View

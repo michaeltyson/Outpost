@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CircularIconBadge.swift
 // Purpose: Shared chrome for the small "icon centered inside a filled circle"
 //          pattern used by composer-adjacent affordances (send button, stop

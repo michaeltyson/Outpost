@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnToolbarContent.swift
 // Purpose: Encapsulates the TurnView navigation toolbar and thread-path sheet.
 // Layer: View Component

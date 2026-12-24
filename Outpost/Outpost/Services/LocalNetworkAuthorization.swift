@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: LocalNetworkAuthorization.swift
 // Purpose: Triggers and observes iOS local-network privacy access before LAN relay pairing.
 // Layer: Service support

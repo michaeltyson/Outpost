@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: opencode-runtime.js
 // Purpose: Adapts the local OpenCode server API to Outpost's Codex-shaped JSON-RPC contract.
 // Layer: CLI service

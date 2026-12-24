@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexThread.swift
 // Purpose: Represents a Codex conversation thread returned by thread/list and related events,
 //   including native subagent identity metadata used by the sidebar and parent-child navigation.

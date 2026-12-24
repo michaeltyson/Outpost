@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexSyntheticIdentifiers.swift
 // Purpose: Single source for the synthetic identifier families minted by mirrors and live streams instead of the runtime.
 // Layer: Model

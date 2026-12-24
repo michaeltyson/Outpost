@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: QRScannerPairingValidatorTests.swift
 // Purpose: Verifies scanned and pasted pairing payloads validate before the user retries pairing.
 // Layer: Unit Test

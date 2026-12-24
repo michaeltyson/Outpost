@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: macos-launch-agent.test.js
 // Purpose: Verifies launchd plist generation and macOS service cleanup helpers.
 // Layer: Unit test

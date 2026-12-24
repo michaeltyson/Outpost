@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: simulated-pairing-reconnect.test.js
 // Purpose: Exercises relay pairing, trusted reconnect, and secure replay without a live app or Simulator.
 // Layer: Integration test

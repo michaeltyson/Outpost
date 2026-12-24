@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnGitBranchSelectorTests.swift
 // Purpose: Verifies new branch creation names normalize toward the outpost/ prefix without double-prefixing.
 // Layer: Unit Test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexRateLimitStatus.swift
 // Purpose: Models ChatGPT rate-limit buckets shown in the in-app status sheet.
 // Layer: Model

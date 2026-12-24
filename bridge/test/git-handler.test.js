@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: git-handler.test.js
 // Purpose: Covers branch parsing and checkout regressions for the local git bridge.
 // Layer: Unit Test

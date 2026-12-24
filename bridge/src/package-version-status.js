@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: package-version-status.js
 // Purpose: Reads the installed Outpost package version and caches the latest published npm version.
 // Layer: CLI helper

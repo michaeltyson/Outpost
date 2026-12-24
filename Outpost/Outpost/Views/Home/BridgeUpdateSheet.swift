@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: BridgeUpdateSheet.swift
 // Purpose: Presents a guided recovery flow when the computer bridge package needs an update.
 // Layer: View

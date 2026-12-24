@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: DesktopHandoffService.swift
 // Purpose: Sends explicit desktop open and display-wake requests over the existing bridge connection.
 // Layer: Service

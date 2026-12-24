@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarTopActionsRow.swift
 // Purpose: Renders the three primary entry actions (New Chat, Quick Chat, New Project)
 //          as an inline row of circular icon buttons with labels underneath.

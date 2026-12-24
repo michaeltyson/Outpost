@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: push-notification-tracker.js
 // Purpose: Tracks per-turn titles and failure context so the bridge can emit completion pushes even after the iPhone disconnects.
 // Layer: Bridge helper

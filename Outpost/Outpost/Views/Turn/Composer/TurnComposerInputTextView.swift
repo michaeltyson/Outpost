@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnComposerInputTextView.swift
 // Purpose: UIViewRepresentable wrapper for the composer text input and paste-image interception.
 // Layer: View Component

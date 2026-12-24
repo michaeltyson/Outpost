@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnGitActionToastOverlay.swift
 // Purpose: Shows git action progress and success toast banners above the turn timeline.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: server.js
 // Purpose: Hosts the public Outpost relay plus optional push-notification HTTP endpoints.
 // Layer: Standalone server entrypoint

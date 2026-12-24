@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CopyBlockButton.swift
 // Purpose: End-of-block accessory that swaps between a running terminal loader and copy action.
 // Layer: View Component

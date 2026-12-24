@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService.swift
 // Purpose: Central state container for Codex app-server communication.
 // Layer: Service

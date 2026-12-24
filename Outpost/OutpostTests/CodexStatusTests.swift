@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexStatusTests.swift
 // Purpose: Verifies `/status` data loading and rate-limit update decoding.
 // Layer: Unit Test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnPlanModeComponents.swift
 // Purpose: Renders inline plan cards, composer plan affordances, and structured question cards.
 // Layer: View Component

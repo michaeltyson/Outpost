@@ -1,4 +1,5 @@
 {
+  "_comment": "Modified by Michael Tyson for Outpost.",
   "name": "outpost-relay",
   "private": true,
   "license": "Apache-2.0",

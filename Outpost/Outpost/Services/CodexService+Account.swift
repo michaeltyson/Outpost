@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Account.swift
 // Purpose: Owns ChatGPT account state, browser-login lifecycle, and sanitized bridge refreshes.
 // Layer: Service

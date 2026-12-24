@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: session-jsonl-history.js
 // Purpose: Reconstructs a small thread/turns/list page from local Codex session JSONL files,
 // including desktop-local timestamp metadata for mobile history rendering.

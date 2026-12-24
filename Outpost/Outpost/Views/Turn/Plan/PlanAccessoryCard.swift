@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: PlanAccessoryCard.swift
 // Purpose: Hosts the compact active-plan capsule as a standalone, previewable view.
 // Layer: View Component

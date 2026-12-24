@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AppFont.swift
 // Purpose: Centralised font provider that uses a selectable prose font plus a dedicated mono font for code.
 // Layer: Model

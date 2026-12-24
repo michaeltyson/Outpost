@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: workspace-image.test.js
 // Purpose: Verifies bridge-side local image preview reads stay scoped and size-safe.
 // Layer: Unit test

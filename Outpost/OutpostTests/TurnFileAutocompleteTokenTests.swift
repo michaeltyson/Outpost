@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnFileAutocompleteTokenTests.swift
 // Purpose: Verifies trailing `@` token parsing and replacement in composer input.
 // Layer: Unit Test

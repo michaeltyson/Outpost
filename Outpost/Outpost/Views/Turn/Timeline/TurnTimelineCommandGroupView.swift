@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnTimelineCommandGroupView.swift
 // Purpose: Renders a collapsible group of completed command and trace rows.
 // Layer: View Component

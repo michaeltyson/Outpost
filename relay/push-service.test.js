@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: push-service.test.js
 // Purpose: Verifies session registration, secret enforcement, persistence, and completion push dedupe.
 // Layer: Unit test

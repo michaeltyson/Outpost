@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexSkillMetadata.swift
 // Purpose: Skill metadata and mention payload types used by composer autocomplete + turn/start.
 // Layer: Model

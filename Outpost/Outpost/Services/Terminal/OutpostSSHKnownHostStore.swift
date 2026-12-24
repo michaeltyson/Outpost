@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: OutpostSSHKnownHostStore.swift
 // Purpose: Persists SSH host keys for trust-on-first-use validation.
 // Layer: Service

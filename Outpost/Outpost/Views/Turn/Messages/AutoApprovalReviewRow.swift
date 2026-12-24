@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: AutoApprovalReviewRow.swift
 // Purpose: Presents Codex automatic approval-review decisions and narrow retry approval.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SettingsBaseComponents.swift
 // Purpose: Shared section and row primitives used across settings sections.
 // Layer: Settings UI primitives

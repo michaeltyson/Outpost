@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: push-notification-service-client.js
 // Purpose: Sends push registration and completion requests from the local Mac bridge to the configured notification service.
 // Layer: Bridge helper

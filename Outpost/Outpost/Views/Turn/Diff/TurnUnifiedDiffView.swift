@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnUnifiedDiffView.swift
 // Purpose: Custom GitHub-style unified diff renderer used inside TurnDiffSheet file cards.
 // Layer: View Component

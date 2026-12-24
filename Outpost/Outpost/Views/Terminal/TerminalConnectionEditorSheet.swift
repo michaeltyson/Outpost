@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalConnectionEditorSheet.swift
 // Purpose: Owns the SSH connection editor sheet and its form sections.
 // Layer: View Component

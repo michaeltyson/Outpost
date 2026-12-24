@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnTimelineReducer.swift
 // Purpose: Projects raw service timelines into render-ready message lists.
 // Layer: View Helper

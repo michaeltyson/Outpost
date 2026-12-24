@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: MyDevicesSettingsSheet.swift
 // Purpose: Connections sheet — three blocks:
 //          1) Active device switcher (UIKit menu, switch only)

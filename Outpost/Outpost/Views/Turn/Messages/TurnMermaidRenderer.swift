@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnMermaidRenderer.swift
 // Purpose: Detects fenced Mermaid blocks and converts them into cached static snapshots for smooth timeline scrolling.
 // Layer: View Support

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarActivityListView.swift
 // Purpose: Collapsible Activity sections and visible-row Git metadata loading.
 // Layer: View Component

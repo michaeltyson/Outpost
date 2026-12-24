@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");

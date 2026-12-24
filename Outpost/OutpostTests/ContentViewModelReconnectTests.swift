@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: ContentViewModelReconnectTests.swift
 // Purpose: Verifies reconnect URL selection across trusted-session lookup failures and saved-session fallback.
 // Layer: Unit Test

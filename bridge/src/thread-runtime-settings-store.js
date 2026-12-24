@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: thread-runtime-settings-store.js
 // Purpose: Persists the last accepted model, reasoning effort, and service tier for each local thread.
 // Layer: CLI helper

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: QRScannerView.swift
 // Purpose: AVFoundation pairing screen dedicated to camera-based QR scans.
 // Layer: View

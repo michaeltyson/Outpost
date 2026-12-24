@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalUIModels.swift
 // Purpose: Shared presentation constants and small value types for the SSH terminal route.
 // Layer: View Model

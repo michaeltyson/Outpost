@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexMessage.swift
 // Purpose: Defines chat messages and timestamp metadata rendered in each thread timeline.
 // Layer: Model

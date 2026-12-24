@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Connection.swift
 // Purpose: Connection lifecycle and initialization handshake.
 // Layer: Service

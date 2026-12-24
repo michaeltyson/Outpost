@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnViewModelGitActionAvailabilityTests.swift
 // Purpose: Verifies git controls stay fail-closed unless the thread is idle and bound to a local repo.
 // Layer: Unit Test

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnWorktreeHandoffOverlay.swift
 // Purpose: Presents the shared worktree-creation dialog used by handoff and fork flows.
 // Layer: View Component

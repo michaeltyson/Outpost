@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexSecurePairingStateTests.swift
 // Purpose: Verifies fresh QR scans force bootstrap mode and secure pairing failures stay actionable in UI state.
 // Layer: Unit Test

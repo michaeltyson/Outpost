@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnFileChangeBlockPresentation.swift
 // Purpose: Builds and caches file-change block summaries for assistant turn accessories.
 // Layer: View Support

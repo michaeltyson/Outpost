@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnComposerViewState.swift
 // Purpose: Groups the heaviest composer render inputs into focused value types for smaller view sections.
 // Layer: View Support

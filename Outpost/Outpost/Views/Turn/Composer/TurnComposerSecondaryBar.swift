@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnComposerSecondaryBar.swift
 // Purpose: Owns the secondary composer accessories above the main input card: file changes, goals and plans.
 // Layer: View Component

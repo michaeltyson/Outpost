@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnStatusSheet.swift
 // Purpose: Presents the local session status summary for the `/status` composer command.
 // Layer: View Component

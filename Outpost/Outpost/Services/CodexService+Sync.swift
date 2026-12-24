@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Sync.swift
 // Purpose: Near-real-time sync loop and server-authoritative thread reconciliation.
 // Layer: Service

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TerminalConnectionHelpSheet.swift
 // Purpose: User-friendly setup guide for creating an SSH connection from Outpost.
 // Layer: View Component

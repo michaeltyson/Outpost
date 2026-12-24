@@ -1,3 +1,5 @@
+<!-- Modified by Michael Tyson for Outpost. -->
+
 # Contributing to Outpost
 
 Keep each change focused. Explain what changed, why it matters and how you verified it. Include a screenshot or video for interface changes.

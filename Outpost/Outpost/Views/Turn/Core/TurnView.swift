@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnView.swift
 // Purpose: Orchestrates turn screen composition, wiring service state to timeline + composer components.
 // Layer: View

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: GoalStatusChip.swift
 // Purpose: Compact composer-carousel goal capsule with an inline expandable detail card.
 // Layer: View Component

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadListState.swift
 // Purpose: Pure state helpers for sidebar project previews, subagent hierarchy, and expansion.
 // Layer: Sidebar UI state

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: TurnImagePreview.swift
 // Purpose: Reusable fullscreen image preview with zoom, share, and save actions for timeline media.
 // Layer: View Support

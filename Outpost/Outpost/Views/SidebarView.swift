@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarView.swift
 // Purpose: Orchestrates the sidebar experience with modular presentation components.
 //          Top: native navigation bar in Duo portrait, otherwise `adaptiveTopBar` so the list scrolls

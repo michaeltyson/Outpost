@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: secure-device-state.js
 // Purpose: Persists canonical bridge identity, trusted mobile state, and last seen companion metadata for local QR pairing.
 // Layer: CLI helper

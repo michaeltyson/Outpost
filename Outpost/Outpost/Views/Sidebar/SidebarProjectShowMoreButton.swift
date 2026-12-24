@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 import SwiftUI
 
 // Keep the icon and title aligned with the parent conversation rows, including during loading.

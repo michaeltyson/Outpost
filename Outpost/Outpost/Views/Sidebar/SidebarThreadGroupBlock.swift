@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: SidebarThreadGroupBlock.swift
 // Purpose: Shared elevated card used to group sidebar thread rows for both the
 //          Pinned section and each project section. Centralizes the rounded

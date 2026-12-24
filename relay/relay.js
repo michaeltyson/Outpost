@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: relay.js
 // Purpose: Thin self-hostable WebSocket relay for Outpost pairing, trusted-session lookup, and encrypted forwarding.
 // Layer: Standalone server module

@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: UserBubbleInlineMarkdownRendererTests.swift
 // Purpose: Verifies lightweight inline markdown rendering for user prompt bubbles.
 // Layer: Unit Test

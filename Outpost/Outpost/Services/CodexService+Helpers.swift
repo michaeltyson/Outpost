@@ -1,3 +1,4 @@
+// Modified by Michael Tyson for Outpost.
 // FILE: CodexService+Helpers.swift
 // Purpose: Shared utility helpers for model decoding and thread bookkeeping.
 // Layer: Service
