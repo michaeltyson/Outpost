@@ -360,7 +360,8 @@ extension CodexService {
     }
 
     func commitDirectRoute(_ candidate: PreparedRoute, replacing: Bool) async throws {
-        guard routePromotionID == nil, !Task.isCancelled, isAppInForeground, isConnected == replacing else {
+        guard routePromotionID == nil, (!replacing || !voiceSession.blocksPromotion), !Task.isCancelled,
+              isAppInForeground, isConnected == replacing else {
             candidate.cancel()
             throw CancellationError()
         }

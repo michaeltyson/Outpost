@@ -216,6 +216,8 @@ extension CodexService {
         method: String, params: JSONValue?, timeoutNanoseconds: UInt64?,
         timeoutMessage: String?, requestID: JSONValue, onDispatch: (@MainActor () -> Void)?
     ) async throws -> RPCMessage {
+        let validCreation = VoiceChatCreation.valid
+        guard validCreation?() != false else { throw CancellationError() }
         if let requestTransportOverride {
             onDispatch?()
             return try await requestTransportOverride(method, params)
@@ -247,6 +249,7 @@ extension CodexService {
         }
 
         try Task.checkCancellation()
+        let voiceGeneration = method.hasPrefix("outpost/voice/") ? voiceConnectionGeneration : nil
 
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
@@ -269,7 +272,13 @@ extension CodexService {
                                 }
                                 onDispatch?()
                             },
-                            shouldSend: { self.pendingRequests[requestKey] != nil }
+                            shouldSend: {
+                                guard validCreation?() != false, self.pendingRequests[requestKey] != nil else { return false }
+                                guard let voiceGeneration else { return true }
+                                guard voiceGeneration == self.voiceConnectionGeneration else { return false }
+                                return method != "outpost/voice/start"
+                                    || self.voiceSession.permitsStart(params?.objectValue?["attempt"]?.stringValue)
+                            }
                         )
                     } catch {
                         // A late write failure from a retired socket must not close its replacement.
@@ -1282,7 +1291,6 @@ extension CodexService {
             switch frame.opcode {
             case 0x1:
                 if let text = String(data: frame.payload, encoding: .utf8) {
-                    lastRawMessage = text
                     processIncomingWireText(text)
                 }
             case 0x8:

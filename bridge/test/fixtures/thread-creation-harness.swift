@@ -8,7 +8,18 @@ struct Draft {
 struct Session { let macDeviceId = "mac" }
 struct Row { enum Role { case user }; let role: Role }
 
+enum VoiceChatCreation {
+    @TaskLocal static var valid: (@MainActor @Sendable () -> Bool)?
+}
+
+struct VoiceSession {
+    func permitsStart(_ token: String?) -> Bool { token == "current" }
+}
+
 @MainActor final class CodexService {
+    var voiceConnectionGeneration = UUID()
+    let voiceSession = VoiceSession()
+    var replaceConnectionBeforeWrite = false
     var secureSession: Session? = Session()
     var lastAppliedBridgeReplayEpoch: String? = "epoch"
     var pendingRequests: [String: CheckedContinuation<RPCMessage, Error>] = [:]
@@ -38,7 +49,8 @@ struct Row { enum Role { case user }; let role: Role }
     func shouldTreatSendFailureAsDisconnect(_ error: Error) -> Bool { false }
     func handleReceiveError(_ error: Error) { fatalError() }
     func sendMessage(_ message: RPCMessage, onSendAttempt: () -> Void, shouldSend: () -> Bool) async throws {
-        precondition(shouldSend())
+        if replaceConnectionBeforeWrite { voiceConnectionGeneration = UUID() }
+        guard shouldSend() else { throw CancellationError() }
         writes += 1
         onSendAttempt()
         retainInterruptedReplies()
@@ -79,6 +91,17 @@ struct Row { enum Role { case user }; let role: Role }
         relaunched.composerDraftsByThreadID.removeValue(forKey: "new")
         relaunched.receive(reply)
         precondition(relaunched.composerDraft(for: "new") == nil && relaunched.writes == 0)
+        // Voice requests must not be written after a cancellation or reconnect.
+        for replace in [false, true] {
+            let voice = CodexService()
+            voice.replaceConnectionBeforeWrite = replace
+            do {
+                _ = try await voice.sendRequest(method: "outpost/voice/start",
+                    params: .object(["attempt": .string(replace ? "current" : "cancelled")]))
+                preconditionFailure("Stale voice offer was sent")
+            } catch is CancellationError {}
+            precondition(voice.writes == 0 && voice.pendingRequests.isEmpty)
+        }
         print("creation replay passed")
     }
 }

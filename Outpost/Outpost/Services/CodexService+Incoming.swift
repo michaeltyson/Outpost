@@ -79,7 +79,6 @@ extension CodexService {
     func handleDecodedRPCResult(_ result: WireMessagePreDecoder.Result, rawText: String) -> Bool {
         switch result {
         case .message(let message):
-            lastRawMessage = rawText
             handleIncomingRPCMessage(message)
             return true
         case .decodeFailed:
@@ -287,6 +286,11 @@ extension CodexService {
             }
         }
         defer { isApplyingReplayedBridgeEvent = previousReplayScope }
+
+        if method.hasPrefix("outpost/voice/") {
+            if !isApplyingReplayedBridgeEvent { voiceSession.receive(method: method, params: params) }
+            return
+        }
 
         if isRolloutBootstrapCompleteEvent(paramsObject),
            let threadId = resolveThreadID(from: paramsObject) {

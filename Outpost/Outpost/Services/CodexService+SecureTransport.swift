@@ -1169,7 +1169,6 @@ private extension CodexService {
                     recoverSequence(bridgeOutboundSeq, text: payload.payloadText)
                     return
                 }
-                lastRawMessage = payload.payloadText
                 pendingAppliedRouteSequence = bridgeOutboundSeq
                 if routeCursorTask == nil {
                     routeCursorTask = Task { @MainActor [weak self] in
@@ -1181,7 +1180,6 @@ private extension CodexService {
                 return
             }
 
-            lastRawMessage = payload.payloadText
             processIncomingText(payload.payloadText)
         } catch {
             lastErrorMessage = CodexSecureTransportError.decryptFailed.localizedDescription

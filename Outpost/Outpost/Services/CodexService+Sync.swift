@@ -121,6 +121,7 @@ extension CodexService {
 
         isAppInForeground = isForeground
         if !isForeground {
+            voiceSession.cancelNavigation()
             finishForegroundProbe()
             cancelConnectionCheck()
         }

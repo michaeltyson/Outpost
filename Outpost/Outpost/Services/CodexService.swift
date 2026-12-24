@@ -493,7 +493,16 @@ final class CodexService {
             scheduleCurrentMacThreadListSnapshotPersistence()
         }
     }
-    var isConnected = false
+    let voiceSession = CodexVoiceSession()
+    @ObservationIgnored var voiceConnectionGeneration = UUID()
+    var isConnected = false {
+        didSet {
+            if !isConnected {
+                voiceConnectionGeneration = UUID()
+                voiceSession.end(notify: false)
+            }
+        }
+    }
     var isConnecting = false
     var isInitialized = false
     var isLoadingThreads = false
@@ -505,6 +514,8 @@ final class CodexService {
             // Footer errors belong to the chat where they occurred. Do not
             // carry a previous runtime's error into another conversation.
             if oldValue != activeThreadId {
+                if !voiceSession.opening(activeThreadId) { voiceSession.cancelNavigation() }
+                voiceSession.end()
                 lastErrorMessage = activeThreadId.flatMap { asyncUserInputErrorsByThread[$0] }
             }
         }
@@ -554,7 +565,6 @@ final class CodexService {
     @ObservationIgnored var routeApprovalResponseIDByKey: [String: JSONValue] = [:]
     @ObservationIgnored var autoApprovalRetryReviewIDsInFlight: Set<String> = []
     @ObservationIgnored var autoApprovalRetryTokensByReviewKey: [String: CodexAutoApprovalRetryToken] = [:]
-    var lastRawMessage: String?
     var lastErrorMessage: String?
     @ObservationIgnored var asyncUserInputErrorsByThread: [String: String] = [:]
     var recoverableStreamFailuresByThread: [String: CodexStreamFailure] = [:]
@@ -932,7 +942,14 @@ final class CodexService {
     var isRequestingWiFi = false
     @ObservationIgnored var lastRouteEchoAt: Date?
     var checkingConnection = false
-    @ObservationIgnored var activeRouteOwnerID: UUID?
+    @ObservationIgnored var activeRouteOwnerID: UUID? {
+        didSet {
+            if oldValue != activeRouteOwnerID {
+                voiceConnectionGeneration = UUID()
+                voiceSession.end(notify: false)
+            }
+        }
+    }
     let managedTerminal = ManagedTerminalChannel()
     let pairedTerminals = TerminalSessions(workspaces: TerminalWorkspaces())
     let terminalViewers = TerminalViewerPool()
