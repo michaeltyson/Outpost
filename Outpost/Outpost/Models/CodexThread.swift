@@ -206,6 +206,7 @@ struct CodexThread: Identifiable, Codable, Hashable, Sendable {
         case worktreeOriginPath
         case worktreeOriginPathSnake = "worktree_origin_path"
         case metadata
+        case ephemeral
         case section
         case projectId
         case forkedFromThreadId
@@ -255,6 +256,12 @@ struct CodexThread: Identifiable, Codable, Hashable, Sendable {
         createdAt = try Self.decodeDateIfPresent(from: container, keys: [.createdAt, .createdAtSnake])
         updatedAt = try Self.decodeDateIfPresent(from: container, keys: [.updatedAt, .updatedAtSnake])
         metadata = try container.decodeIfPresent([String: JSONValue].self, forKey: .metadata)
+        // Metadata survives cache round trips and partial server updates.
+        if let ephemeral = try container.decodeIfPresent(Bool.self, forKey: .ephemeral) {
+            var fields = metadata ?? [:]
+            fields["codexEphemeral"] = .bool(ephemeral)
+            metadata = fields
+        }
         // A missing field preserves cached membership on partial updates. Explicit null clears it.
         if container.contains(.projectId) {
             var fields = metadata ?? [:]
@@ -451,6 +458,14 @@ extension CodexThread {
 
     var isSubagent: Bool {
         parentThreadId != nil || (subagentSource != nil && subagentSource != .null)
+    }
+
+    var isEphemeral: Bool {
+        if let flag = metadata?["codexEphemeral"]?.boolValue { return flag }
+        // Older caches dropped the flag. Match only the voice probe's mkdtemp directories.
+        guard let cwd, cwd.contains("/outpost-voice-") else { return false }
+        return cwd.range(of: #"^/(private/)?tmp/outpost-voice-[A-Za-z0-9]{6}/?$"#,
+                         options: .regularExpression) != nil
     }
 
     // App-server exposes the rollout session identifier as Thread.id.

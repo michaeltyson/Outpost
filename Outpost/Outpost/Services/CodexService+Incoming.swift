@@ -754,6 +754,7 @@ extension CodexService {
             return
         }
 
+        guard !thread.isEphemeral else { return }
         upsertThread(thread, treatAsServerState: true)
         let isDesktopMetadata = isDesktopMirroredBridgeEvent(paramsObject)
         if activeThreadId == nil, !isDesktopMetadata {

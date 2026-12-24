@@ -9,6 +9,23 @@ import XCTest
 @testable import Outpost
 
 final class SidebarThreadGroupingTests: XCTestCase {
+    func testEphemeralThreadsStayHiddenAfterCacheRoundTrip() throws {
+        let data = Data(#"[{"id":"probe","ephemeral":true,"cwd":"/shared"},{"id":"saved","ephemeral":false,"cwd":"/tmp/outpost-voice-abc123"}]"#.utf8)
+        let decoded = try JSONDecoder().decode([CodexThread].self, from: data)
+        let cached = try JSONDecoder().decode([CodexThread].self, from: JSONEncoder().encode(decoded))
+        let threads = cached + [
+            makeThread(id: "legacy", updatedAt: Date(), cwd: "/private/tmp/outpost-voice-AbC123"),
+            makeThread(id: "real", updatedAt: Date(), cwd: "/work/outpost-voice-AbC123"),
+            makeThread(id: "other", updatedAt: Date(), cwd: "/tmp/outpost-voice-project")
+        ]
+        let visible: Set<String> = ["saved", "real", "other"]
+        let groups = SidebarThreadGrouping.makeGroups(from: threads, pinnedThreadIDs: ["probe", "legacy"])
+        XCTAssertEqual(Set(groups.flatMap(\.threads).map(\.id)), visible)
+        XCTAssertEqual(SidebarThreadGrouping.makeProjectChoices(from: threads).count, visible.count)
+        let activity = SidebarThreadGrouping.activityThreads(from: threads, runBadgeStateByThreadID: [:])
+        XCTAssertEqual(Set(activity.map(\.id)), visible)
+    }
+
     func testOnlyRedundantEmptyProjectsAreHidden() throws {
         func project(_ id: String, name: String = "Shared", recency: JSONValue = .null) throws -> CodexProject {
             try CodexProject(.object([

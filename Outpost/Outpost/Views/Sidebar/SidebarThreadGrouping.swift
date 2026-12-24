@@ -98,7 +98,7 @@ enum SidebarThreadGrouping {
         runBadgeStateByThreadID: [String: CodexThreadRunBadgeState]
     ) -> [CodexThread] {
         sortThreadsByRecentActivity(
-            threads.filter { $0.syncState != .archivedLocal },
+            threads.filter { !$0.isEphemeral && $0.syncState != .archivedLocal },
             runBadgeStateByThreadID: runBadgeStateByThreadID,
             viewMode: .activity
         )
@@ -195,9 +195,10 @@ enum SidebarThreadGrouping {
         removedProjectRoots: Set<String> = [],
         projects: [CodexProject] = []
     ) -> [CodexThread] {
-        guard scope != .all else { return threads }
         let activeIDs = Set(projects.map(\.id))
         return threads.filter { thread in
+            guard !thread.isEphemeral else { return false }
+            if scope == .all { return true }
             let removed = !removedProjectRoots.isEmpty && thread.threadSection == nil
                 && (thread.projectGroupPath.map(removedProjectRoots.contains) == true
                     || thread.normalizedProjectPath.map(removedProjectRoots.contains) == true)
