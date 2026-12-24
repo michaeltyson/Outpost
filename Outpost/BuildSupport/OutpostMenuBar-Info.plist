@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleDisplayName</key>
+	<string>Outpost Companion</string>
+	<key>CFBundleName</key>
+	<string>Outpost Companion</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.developer-tools</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Outpost checks access to your projects in Documents and uses them for work from your paired iPhone.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Outpost checks access to your projects in Desktop and uses them for work from your paired iPhone.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Outpost checks access to your projects in Downloads and uses them for work from your paired iPhone.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Outpost lets your paired iPhone find and connect to this Mac on your home network.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_outpost._tcp</string>
+	</array>
+	<key>LSUIElement</key>
+	<true/>
+</dict>
+</plist>

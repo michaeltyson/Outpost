@@ -1,0 +1,14 @@
+Lucide supplies the brain, terminal, cloud-upload, copy, git-branch and file-diff
+icons. The file-diff icon is stored as changes.svg.
+https://lucide.dev/  (see Lucide.txt)
+
+Phosphor supplies the regular arrow-circle-up, arrow-circle-down and git-commit
+icons. https://phosphoricons.com/  (see Phosphor.txt)
+
+Pen to Square and X are from Font Awesome Free 7.2.0 by Fonticons, Inc.
+Copyright 2026 Fonticons, Inc. Distributed under CC BY 4.0.
+https://fontawesome.com/license/free
+https://creativecommons.org/licenses/by/4.0/
+
+The GitHub, Codex and OpenCode marks identify their respective services.
+Their owners retain their trademark rights.

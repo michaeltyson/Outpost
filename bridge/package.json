@@ -1,0 +1,35 @@
+{
+  "name": "outpost",
+  "version": "4.0.0",
+  "description": "Local bridge between Codex and the Outpost mobile app. Run `outpost up` to start.",
+  "private": true,
+  "main": "src/index.js",
+  "bin": {
+    "outpost": "bin/outpost.js",
+    "outpost-jsonl-diagnose": "bin/outpost-jsonl-diagnose.js"
+  },
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "scripts": {
+    "start": "node ./bin/outpost.js up",
+    "test": "node --test ./test/*.test.js",
+    "postinstall": "node ./src/bootstrap-codex-cli.js",
+    "prepack": "node ./scripts/prepare-private-defaults.js",
+    "postpack": "node ./scripts/cleanup-private-defaults.js"
+  },
+  "keywords": [
+    "outpost",
+    "codex",
+    "bridge",
+    "cli"
+  ],
+  "author": "Emanuele Di Pietro",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "dependencies": {
+    "qrcode-terminal": "^0.12.0",
+    "ws": "^8.21.0"
+  }
+}
