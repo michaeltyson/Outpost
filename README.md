@@ -5,7 +5,7 @@
 
 # Outpost
 
-Use Codex on your Mac from your iPhone. Start a task at your desk, follow the changes from the couch, answer an approval request, or steer the next step while you're away. Your projects and running processes stay on the Mac.
+Use Codex on your Mac from your iPhone. Start a task from your phone, follow the changes, answer an approval request, or steer the next step while you're away. Your projects and running processes stay on the Mac.
 
 Install Outpost on your Mac and iPhone, then scan a QR code to pair them over Wi-Fi. You can add [remote access](#use-outpost-away-from-home) with an existing VPN or [open a terminal](#use-the-terminal) in a project's working folder.
 
@@ -16,6 +16,33 @@ There's no Outpost account or subscription. Codex still uses your own sign-in, p
 ![Outpost in landscape with a project sidebar and a Codex conversation about offline trail maps](Docs/outpost-preview.png)
 
 *Generated preview of Outpost on iPhone with fictional projects and chat history.*
+
+## Features
+
+### Work with Codex
+
+- **Real-time progress** — Follow streamed replies, commands, tool calls and subagent activity as they happen.
+- **[Voice mode](#talk-to-codex)** — Talk through a change with Codex and ask it to work on the current project. Use the waveform for a conversation or the microphone for on-device dictation.
+- **Approvals and steering** — Review permission requests, answer questions and redirect a running task. Queue follow-ups while Codex works.
+- **Plans and goals** — Review a plan, follow completed steps and pause or resume a long-running goal. Track its progress and token budget.
+- **Composer and model controls** — Attach images and files, mention skills and choose a model, reasoning effort and access permissions. Enable Fast Mode on supported models.
+- **Live Activities** — Check task status on the Lock Screen or Dynamic Island and jump back into the chat.
+- **OpenCode** — With OpenCode set up on your Mac, choose it when starting a chat and select an available OpenCode model.
+
+### Work on your project
+
+- **[Multiple terminal sessions](#use-the-terminal)** — Run a build in one shell and inspect logs in another. Keep a terminal open alongside the chat and reconnect to running shells after a disconnect. Requires the optional Mac terminal helper and separate permission.
+- **File browsing and previews** — Browse the project's folders on your Mac or open a file linked in a reply to inspect source code, text and images.
+- **Git and code review** — Inspect diffs, revert changes, switch branches, commit, push and open pull requests.
+- **Worktrees** — Start parallel tasks from a branch of your choice and move a chat between a worktree and your local checkout.
+- **Project organisation** — Group chats by project and [reconnect them to a moved or renamed folder](#relocate-a-project-folder) without losing their history.
+
+### Stay connected
+
+- **Local-first connections** — [Pair by QR code](#pair-your-iphone) over Wi-Fi or use [your existing VPN](#use-outpost-away-from-home) when away. Messages between your phone and the Mac bridge are encrypted end to end after pairing. The relay runs on your Mac.
+- **Multiple Macs** — Switch between paired Macs without scanning a new code each time.
+- **Reconnection** — Catch up on running tasks after sleep, an app restart or a network change.
+- **Adaptive layouts** — Outpost adapts to the space available on iPhone, iPhone Duo and iPad. In wider windows, keep the project sidebar open alongside your conversation.
 
 ## What you'll need
 
