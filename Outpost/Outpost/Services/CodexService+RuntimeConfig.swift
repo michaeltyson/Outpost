@@ -60,7 +60,15 @@ private enum RuntimeSandboxParameter {
         case .sandbox:
             params[name] = .string(configuration.legacySandbox)
         case .sandboxPolicy:
-            params[name] = configuration.sandboxPolicy
+            // Older servers can restore workspace roots from the original rollout.
+            if let roots = baseParams["runtimeWorkspaceRoots"]?.arrayValue, !roots.isEmpty,
+               var policy = configuration.sandboxPolicy.objectValue,
+               policy["type"]?.stringValue == "workspaceWrite" {
+                policy["writableRoots"] = .array(roots)
+                params[name] = .object(policy)
+            } else {
+                params[name] = configuration.sandboxPolicy
+            }
         }
         return params
     }

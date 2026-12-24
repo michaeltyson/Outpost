@@ -12,6 +12,8 @@ struct SidebarThreadListView<SyncStatus: View>: View {
     var remoteSearch: SidebarHistory? = nil
     @State private var foldedSearchGroups: Set<String> = []
     @State private var renameTarget: CodexProject?
+    @State private var relocationTarget: SidebarThreadGroup?
+    @State private var relocating = false
     @State private var removalTarget: CodexProject?
     @State private var projectName = ""
     @State private var projectError: String?
@@ -82,6 +84,24 @@ struct SidebarThreadListView<SyncStatus: View>: View {
                 .environment(\.editMode, .constant(showingProjectOrder ? .active : .inactive))
             }
         }
+        .overlay {
+            if relocating {
+                ProgressView("Relocating folder…").padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+            }
+        }
+        .sheet(item: $relocationTarget) { group in
+            if let source = group.projectPath {
+                SidebarLocalFolderBrowserSheet(relocatingFrom: source) { destination in
+                    relocationTarget = nil
+                    relocating = true
+                    updateProject {
+                        defer { relocating = false }
+                        try await codex.relocateFolder(from: source, to: destination, project: group.project)
+                        histories.removeAll()
+                    }
+                }
+            }
+        }
         .sheet(item: $locationThread) { thread in
             if let context = TurnThreadNavigationContext(thread: thread, projectlessRootPaths: projectlessRootPaths) {
                 TurnThreadPathSheet(
@@ -119,6 +139,7 @@ struct SidebarThreadListView<SyncStatus: View>: View {
         .onChange(of: codex.currentMacScopedPersistenceDeviceId) { _, _ in
             renameTarget = nil
             removalTarget = nil
+            relocationTarget = nil
             histories.removeAll()
             revealedProjectGroupIDs.removeAll()
         }
@@ -411,6 +432,14 @@ struct SidebarThreadListView<SyncStatus: View>: View {
         }
     }
 
+    private func relocationAction(for group: SidebarThreadGroup) -> (() -> Void)? {
+        guard isConnected, !isFiltering, !relocating, group.kind == .project,
+              !group.isThreadSection, let source = group.projectPath,
+              group.iconSystemName != "outpost.worktree",
+              group.project == nil || group.project?.roots == [source] else { return nil }
+        return { relocationTarget = group }
+    }
+
     private func removalAction(for group: SidebarThreadGroup) -> (() -> Void)? {
         guard isConnected, !isFiltering else { return nil }
         if let project = group.project {
@@ -438,6 +467,7 @@ struct SidebarThreadListView<SyncStatus: View>: View {
                     renameTarget = project
                 }
             } : nil,
+            onRelocateFolder: relocationAction(for: group),
             onRemoveProject: removalAction(for: group),
             onArchive: group.kind == .project && group.project == nil ? onArchiveProjectGroup.map { handler in { handler(group) } } : nil,
             onDelete: group.kind == .project && group.project == nil ? onDeleteProjectGroup.map { handler in { handler(group) } } : nil,

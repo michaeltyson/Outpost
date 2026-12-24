@@ -1484,7 +1484,7 @@ extension CodexService {
     func decodeSearchRows(_ rows: [JSONValue]) -> [CodexThread] {
         rows.compactMap { row in
             guard let thread = row.objectValue?["thread"] else { return nil }
-            return decodeModel(CodexThread.self, from: thread)
+            return decodeModel(CodexThread.self, from: thread).map { relocatedThread($0) }
         }
     }
 
@@ -1528,7 +1528,25 @@ extension CodexService {
                 throw error
             }
         }
-        let page = try await fetchServerThreadCatalog(limit: 25, history: query, cursor: cursor)
+        // Until a relocated chat takes its next turn the Mac can still index it
+        // under the old cwd. Only surface matching IDs from those older paths.
+        let history: SidebarHistoryQuery
+        let requested: [String]
+        switch query {
+        case .folder(let paths):
+            requested = paths
+            history = .folder(relocationHistoryPaths(paths))
+        case .unassigned(let paths):
+            requested = paths
+            history = .unassigned(relocationHistoryPaths(paths))
+        default:
+            requested = []
+            history = query
+        }
+        let page = try await fetchServerThreadCatalog(limit: 25, history: history, cursor: cursor)
+        if history != query {
+            return (page.threads.filter { requested.contains($0.normalizedProjectPath ?? "") }, page.nextCursor)
+        }
         return (page.threads, page.nextCursor)
     }
 
@@ -1543,10 +1561,15 @@ extension CodexService {
         threads = sortThreads(threads + prepared)
     }
 
+    func folderRelocationRows(paths: [String]) async throws -> [CodexThread] {
+        try await fetchServerThreadCatalog(limit: nil, history: .folder(paths), checkingRelocation: true).threads
+    }
+
     private func fetchServerThreadCatalog(
         limit: Int?,
         sectionID: String? = nil,
         history: SidebarHistoryQuery? = nil,
+        checkingRelocation: Bool = false,
         cursor: JSONValue = .null,
         archived: Bool = false,
         onPage: ((_ page: [CodexThread], _ accumulatedThreads: [CodexThread]) -> Void)? = nil
@@ -1628,6 +1651,13 @@ extension CodexService {
                 throw CodexServiceError.invalidResponse("\(method) response missing data array")
             }
 
+            if checkingRelocation, page.contains(where: { row in
+                let status = row.objectValue?["status"]
+                let kind = status?.objectValue?["type"]?.stringValue ?? status?.stringValue ?? ""
+                return ["active", "running", "processing"].contains(kind.lowercased())
+            }) {
+                throw CodexServiceError.invalidInput("Wait for running chats to finish, then relocate the folder.")
+            }
             let pageScope = normalizedIdentifier(resultObject["remodexCatalogDeletionScope"]?.stringValue)
             if !hasRequestedFirstPage {
                 deletionScope = pageScope
@@ -1641,8 +1671,9 @@ extension CodexService {
                 }
                 return decodeModel(CodexThread.self, from: row)
             }
-            allThreads.append(contentsOf: decodedPage)
-            onPage?(decodedPage, allThreads)
+            let routedPage = decodedPage.map { relocatedThread($0) }
+            allThreads.append(contentsOf: routedPage)
+            onPage?(routedPage, allThreads)
             nextCursor = nextThreadListCursor(from: resultObject)
             hasRequestedFirstPage = true
         } while shouldContinueThreadListPagination(
@@ -1715,7 +1746,8 @@ extension CodexService {
         }
         let requestedSignature = CodexThreadResumeRequestSignature(
             projectPath: CodexThreadStartProjectBinding.normalizedProjectPath(preferredProjectPath)
-                ?? currentAuthoritativeProjectPath(for: threadId),
+                ?? currentAuthoritativeProjectPath(for: threadId)
+                ?? relocatedDirectory(threadId),
             modelIdentifier: modelIdentifierOverride ?? (thread(for: threadId)?.runtimeProvider == .opencode
                 ? thread(for: threadId)?.model
                 : runtimeModelIdentifierForTurn(threadId: threadId)),
@@ -1753,6 +1785,9 @@ extension CodexService {
             let resolvedProjectPath = requestedSignature.projectPath
             if let workingDirectory = resolvedProjectPath {
                 params["cwd"] = .string(workingDirectory)
+            }
+            if let path = resolvedProjectPath, path == relocatedDirectory(threadId) {
+                params["runtimeWorkspaceRoots"] = .array([.string(path)])
             }
             if let modelIdentifier = requestedSignature.modelIdentifier {
                 params["model"] = .string(modelIdentifier)
@@ -3127,6 +3162,10 @@ extension CodexService {
             ),
         ]
         let isOpenCodeThread = thread(for: threadId)?.runtimeProvider == .opencode
+        if !isOpenCodeThread, let path = relocatedDirectory(threadId) {
+            params["cwd"] = .string(path)
+            params["runtimeWorkspaceRoots"] = .array([.string(path)])
+        }
         if supportsRuntimeSettingsSync && !isOpenCodeThread {
             params["remodexRuntimeSettingsVersion"] = .integer(2)
         }

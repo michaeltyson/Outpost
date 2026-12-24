@@ -481,6 +481,7 @@ final class CodexService {
     // --- Public state ---------------------------------------------------------
 
     var projectCatalog: [CodexProject] = []
+    @ObservationIgnored var folderRouteCache: [String: [String: [String]]] = [:]
     var removedRootsByMacKey: [String: Set<String>] = [:]
     var projectCatalogMac: String?
     @ObservationIgnored var projectRequestGeneration = 0

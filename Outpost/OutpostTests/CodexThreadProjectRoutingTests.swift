@@ -379,6 +379,127 @@ final class CodexThreadProjectRoutingTests: XCTestCase {
         XCTAssertEqual(Set([target.id, link.id, other.id]).count, 3)
     }
 
+    func testRelocationKeepsIdentityAndRoutesOlderPagesAndTurnsOnOneMac() async throws {
+        let suite = "Relocation.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let service = makeService(defaults: defaults)
+        service.macScopedContextOverrideDeviceId = "mac-a"
+        service.isConnected = true
+        let old = CodexThread(id: "one", title: "Keep me", cwd: "/old")
+        service.threads = [old, CodexThread(id: "child", cwd: "/old/sub")]
+        service.activeThreadId = "child"
+        service.requestTransportOverride = { method, _ in
+            let result: RPCObject
+            switch method {
+            case "project/listDirectory":
+                result = ["path": .string("/new"), "entries": .array([])]
+            case "thread/list":
+                result = ["data": .array([.object(["id": .string("older"), "cwd": .string("/old")])])]
+            case "outpost/relocateFolder":
+                result = ["verified": .bool(true), "destination": .string("/new"),
+                          "threadIds": .array([.string("one"), .string("older")])]
+            case "project/list": result = ["data": .array([])]
+            default: throw CodexServiceError.invalidInput("Unexpected request: \(method)")
+            }
+            return RPCMessage(id: .string("test"), result: .object(result), includeJSONRPC: false)
+        }
+        try await service.relocateFolder(from: "/old", to: "/new", project: nil)
+        XCTAssertEqual(service.activeThreadId, "child")
+        XCTAssertEqual(service.thread(for: "child")?.cwd, "/old/sub")
+        let restarted = makeService(defaults: defaults)
+        restarted.macScopedContextOverrideDeviceId = "mac-a"
+        XCTAssertEqual(restarted.relocatedDirectory("older"), "/new")
+        restarted.threads = [old]
+        XCTAssertEqual(restarted.relocatedDirectory("one"), "/new")
+        restarted.threads = [CodexThread(id: "one", cwd: "/elsewhere")]
+        XCTAssertNil(restarted.relocatedDirectory("one"))
+
+        service.folderRouteCache.removeAll()
+        service.upsertThread(old, treatAsServerState: true)
+        XCTAssertEqual(service.thread(for: "one")?.cwd, "/new")
+        XCTAssertEqual(service.relocatedThread(CodexThread(id: "older", cwd: "/old")).cwd, "/new")
+        XCTAssertEqual(service.relocatedThread(CodexThread(id: "fresh", cwd: "/old")).cwd, "/old")
+        let params = try service.buildTurnStartRequestParams(
+            threadId: "one", userInput: "Hello", attachments: [], skillMentions: [], mentionMentions: [],
+            imageURLKey: "url", includeStructuredSkillItems: false, includeStructuredMentionItems: false,
+            collaborationMode: nil, includeServiceTier: false
+        )
+        XCTAssertEqual(params["cwd"]?.stringValue, "/new")
+        XCTAssertEqual(params["runtimeWorkspaceRoots"]?.arrayValue?.first?.stringValue, "/new")
+        var policy: RPCObject?
+        service.requestTransportOverride = { _, request in
+            policy = request?.objectValue?["sandboxPolicy"]?.objectValue
+            return RPCMessage(id: .string("turn"), result: .object([:]), includeJSONRPC: false)
+        }
+        _ = try await service.sendRequestWithSandboxFallback(
+            method: "turn/start", baseParams: params,
+            accessConfiguration: RuntimeAccessConfiguration(mode: .autoReview)
+        )
+        XCTAssertEqual(policy?["writableRoots"], .array([.string("/new")]))
+        _ = try await service.sendRequestWithSandboxFallback(
+            method: "turn/start", baseParams: params,
+            accessConfiguration: RuntimeAccessConfiguration(mode: .fullAccess)
+        )
+        XCTAssertNil(policy?["writableRoots"])
+        service.macScopedContextOverrideDeviceId = "mac-b"
+        XCTAssertEqual(service.relocatedThread(old).cwd, "/old")
+    }
+
+    func testRelocationRejectsPartialMacConfirmation() async {
+        let service = makeService()
+        service.macScopedContextOverrideDeviceId = "mac-a"
+        service.isConnected = true
+        service.threads = [CodexThread(id: "one", cwd: "/old")]
+        service.requestTransportOverride = { method, params in
+            let result: RPCObject
+            switch method {
+            case "project/listDirectory": result = ["path": .string("/new"), "entries": .array([])]
+            case "thread/list": result = ["data": .array([])]
+            case "outpost/relocateFolder":
+                XCTAssertEqual(params?.objectValue?["threadIds"], .array([.string("one")]))
+                result = ["destination": .string("/new"), "verified": .bool(true), "threadIds": .array([])]
+            default:
+                XCTFail("Unexpected request: \(method)")
+                result = [:]
+            }
+            return RPCMessage(id: .string("test"), result: .object(result), includeJSONRPC: false)
+        }
+        do {
+            try await service.relocateFolder(from: "/old", to: "/new", project: nil)
+            XCTFail("Expected incomplete verification to fail")
+        } catch {
+            XCTAssertTrue(service.folderRoutes.isEmpty)
+            XCTAssertEqual(service.thread(for: "one")?.cwd, "/old")
+        }
+    }
+
+    func testRelocationRejectsBusyChatBeforeChangingProject() async {
+        let service = makeService()
+        service.macScopedContextOverrideDeviceId = "mac-a"
+        service.isConnected = true
+        service.requestTransportOverride = { method, _ in
+            let result: RPCObject
+            switch method {
+            case "project/listDirectory": result = ["path": .string("/new"), "entries": .array([])]
+            case "thread/list":
+                result = ["data": .array([.object(["id": .string("busy"), "cwd": .string("/old"),
+                                                   "status": .object(["type": .string("active")])])])]
+            default:
+                XCTFail("Unexpected mutation: \(method)")
+                result = [:]
+            }
+            return RPCMessage(id: .string("test"), result: .object(result), includeJSONRPC: false)
+        }
+        do {
+            try await service.relocateFolder(from: "/old", to: "/new", project: nil)
+            XCTFail("Expected a busy folder error")
+        } catch {
+            XCTAssertTrue(error.localizedDescription.contains("running"))
+        }
+        XCTAssertTrue(service.folderRoutes.isEmpty)
+    }
+
     private func makeService(defaults: UserDefaults? = nil) -> CodexService {
         let resolvedDefaults: UserDefaults
         if let defaults {

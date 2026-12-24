@@ -12,6 +12,8 @@ struct SidebarLocalFolderBrowserSheet: View {
     @Environment(CodexService.self) private var codex
     @Environment(\.dismiss) private var dismiss
 
+    var relocatingFrom: String? = nil
+    @State private var confirmingRelocation = false
     let onSelectFolder: (String) -> Void
 
     @State private var quickLocations: [CodexProjectLocation] = []
@@ -58,7 +60,7 @@ struct SidebarLocalFolderBrowserSheet: View {
                     onSelect: openDirectory
                 )
             }
-            .navigationTitle("Add Local Folder")
+            .navigationTitle(relocatingFrom == nil ? "Add Local Folder" : "Relocate Folder")
             .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $searchText, prompt: "Search folders")
             .toolbar {
@@ -69,13 +71,17 @@ struct SidebarLocalFolderBrowserSheet: View {
                 }
 
                 ToolbarItemGroup(placement: .primaryAction) {
-                    Button(action: presentNewFolderPrompt) {
-                        OutpostIcon.image(systemName: "folder.badge.plus")
+                    if let relocatingFrom {
+                        Button("Use") { confirmingRelocation = true }
+                            .disabled(currentPath == nil || currentPath == relocatingFrom || currentPath == "/"
+                                      || isLoading || errorMessage != nil || !trimmedSearchText.isEmpty)
+                    } else {
+                        Button(action: presentNewFolderPrompt) {
+                            OutpostIcon.image(systemName: "folder.badge.plus")
+                        }
+                        .disabled(currentPath == nil || isCreatingFolder)
+                        Button("Use", action: useCurrentFolder).disabled(currentPath == nil)
                     }
-                    .disabled(currentPath == nil || isCreatingFolder)
-
-                    Button("Use", action: useCurrentFolder)
-                        .disabled(currentPath == nil)
                 }
             }
         }
@@ -84,6 +90,12 @@ struct SidebarLocalFolderBrowserSheet: View {
         }
         .task(id: folderSearchTaskID) {
             await updateFolderSearch()
+        }
+        .alert("Relocate Folder?", isPresented: $confirmingRelocation) {
+            Button("Cancel", role: .cancel) {}
+            Button("Relocate", action: useCurrentFolder)
+        } message: {
+            Text("From: \(relocatingFrom ?? "")\nTo: \(currentPath ?? "")\n\nThe Mac will update and verify the workspace for matching Codex chats. Close open chats first. History and drafts stay with each chat. Files, worktrees and open shells won’t move.")
         }
         .alert("New Folder", isPresented: $isShowingNewFolderPrompt) {
             TextField("Folder name", text: $newFolderName)

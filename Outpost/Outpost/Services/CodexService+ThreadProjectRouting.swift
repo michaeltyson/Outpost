@@ -219,7 +219,7 @@ extension CodexService {
         treatAsServerState: Bool
     ) -> CodexThread {
         guard let authoritativePath = currentAuthoritativeProjectPath(for: thread.id) else {
-            return thread
+            return relocatedThread(thread)
         }
 
         if thread.normalizedProjectPath == authoritativePath {

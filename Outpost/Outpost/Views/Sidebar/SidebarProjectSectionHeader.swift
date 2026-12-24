@@ -24,6 +24,7 @@ struct SidebarProjectSectionHeader: View {
     let onToggle: () -> Void
     let onCreate: () -> Void
     var onRenameProject: (() -> Void)? = nil
+    var onRelocateFolder: (() -> Void)? = nil
     var onRemoveProject: (() -> Void)? = nil
     var onArchive: (() -> Void)? = nil
     var onDelete: (() -> Void)? = nil
@@ -82,7 +83,7 @@ struct SidebarProjectSectionHeader: View {
     }
 
     private var hasContextMenu: Bool {
-        onRenameProject != nil || onRemoveProject != nil || onArchive != nil || onDelete != nil || onManageWorktrees != nil
+        onRelocateFolder != nil || onRenameProject != nil || onRemoveProject != nil || onArchive != nil || onDelete != nil || onManageWorktrees != nil
     }
 
     private func buildContextMenu() -> UIMenu {
@@ -91,6 +92,11 @@ struct SidebarProjectSectionHeader: View {
         if let onRenameProject {
             children.append(UIAction(title: "Rename Project", image: UIImage(systemName: "pencil")) { _ in
                 onRenameProject()
+            })
+        }
+        if let onRelocateFolder {
+            children.append(UIAction(title: "Relocate Folder…", image: UIImage(systemName: "folder.badge.arrow.right")) { _ in
+                onRelocateFolder()
             })
         }
         if let onRemoveProject {

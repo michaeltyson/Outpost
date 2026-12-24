@@ -36,6 +36,7 @@ const { readDaemonConfig, writeDaemonConfig } = require("./daemon-state");
 const { handleGitRequest } = require("./git-handler");
 const { handleThreadContextRequest } = require("./thread-context-handler");
 const { handleWorkspaceRequest, workspaceImageResponseFits } = require("./workspace-handler");
+const { createFolderRelocation } = require("./folder-relocation");
 const { handleProjectRequest, isBridgeProjectMethod } = require("./project-handler");
 const { createNotificationsHandler } = require("./notifications-handler");
 const {
@@ -1007,6 +1008,11 @@ function startBridge({
       snapshotDebounceMs: config.desktopIpcSnapshotDebounceMs,
     })
     : null;
+  const folderRelocation = !config.codexEndpoint && createFolderRelocation({
+    request: sendCodexRequest,
+    isDesktopBusy: id => desktopIpcActionFollower?.hasLiveThreadState?.(id)
+      || desktopIpcLiveOwner?.isThreadHandoffInProgress?.(id),
+  });
   let contextUsageWatcher = null;
   let watchedContextUsageKey = null;
 
@@ -1531,6 +1537,25 @@ function startBridge({
           sendApplicationResponse(createJsonRpcErrorResponse(parsedMessage.id, error, "opencode_request_failed"));
         }
       });
+      return;
+    }
+    if (parsedMessage?.method === "outpost/relocateFolder") {
+      const { id, params } = parsedMessage;
+      if (id == null) return;
+      if (!folderRelocation) {
+        sendApplicationResponse(createJsonRpcErrorResponse(id,
+          new Error("Relocation requires a local Codex runtime."), "local_runtime_required"));
+        return;
+      }
+      folderRelocation.relocate(params).then(result => {
+        sendApplicationResponse(JSON.stringify({ id, result }));
+      }, error => sendApplicationResponse(createJsonRpcErrorResponse(id, error, "relocation_failed")));
+      return;
+    }
+    try {
+      if (folderRelocation && folderRelocation.route(parsedMessage)) rawMessage = JSON.stringify(parsedMessage);
+    } catch (error) {
+      sendApplicationResponse(createJsonRpcErrorResponse(parsedMessage.id, error, "relocation_in_progress"));
       return;
     }
     if (activityStore.handleRequest(parsedMessage)) {
@@ -2322,6 +2347,7 @@ function startBridge({
         }
         if (!config.codexEndpoint) {
           reconcileLegacyHomeThreadProject(thread, legacyProjectCwdByThreadId, trackedRequest.explicitResumeCwd);
+          folderRelocation.observe(thread);
         }
         threadRuntimeSettingsStore.attachToThread(thread);
         threadListProvenanceEnricher.attachToThread(thread);

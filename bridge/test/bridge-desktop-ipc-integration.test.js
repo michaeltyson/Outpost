@@ -2454,3 +2454,51 @@ test("a daemon approval cannot consume the matching phone catalog response ID", 
   const reply = await waitForMessage(messages, m => m.id === 73 && m.result);
   assert.ok(reply.result.remodexCatalogDeletionScope);
 });
+
+test("phone relocation reaches Codex and verifies the registry without Desktop handoff support", async t => {
+  const oldState = process.env.OUTPOST_DEVICE_STATE_DIR;
+  process.env.OUTPOST_DEVICE_STATE_DIR = testHome;
+  const server = new WebSocket.Server({ port: 0 });
+  const messages = [];
+  let socket, bridge;
+  t.after(() => {
+    bridge?.stop();
+    socket?.close();
+    server.close();
+    if (oldState === undefined) delete process.env.OUTPOST_DEVICE_STATE_DIR;
+    else process.env.OUTPOST_DEVICE_STATE_DIR = oldState;
+  });
+  await new Promise(resolve => server.once("listening", resolve));
+  server.on("connection", connection => {
+    socket = connection;
+    socket.on("message", data => messages.push(JSON.parse(data.toString())));
+  });
+  const fake = createFakeCodexTransport();
+  const { startBridge } = loadBridgeWithTestDoubles({ createCodexTransportImpl: () => fake });
+  bridge = startBridge({ printPairingQr: false, config: bridgeTestConfig(server) });
+  await waitFor(() => socket?.readyState === WebSocket.OPEN);
+  const destination = fs.realpathSync(os.homedir());
+  const thread = { id: "fixture", cwd: "/previous", status: { type: "notLoaded" } };
+  const project = { id: "project", name: "previous", roots: [{ path: thread.cwd }] };
+  socket.send(JSON.stringify({ method: "outpost/relocateFolder", id: "move",
+    params: { projectId: project.id, threadIds: [thread.id], source: thread.cwd, destination } }));
+  async function reply(method, result) {
+    const request = await waitForMessage(fake.sent, item => item.method === method);
+    fake.sent.splice(fake.sent.indexOf(request), 1);
+    fake.emitMessage({ id: request.id, result });
+    return request.params;
+  }
+  await reply("project/list", { data: [project] });
+  await reply("thread/list", { data: [thread] });
+  thread.cwd = destination;
+  const params = await reply("thread/resume", { thread, cwd: destination,
+    runtimeWorkspaceRoots: [destination], sandbox: { type: "workspaceWrite" } });
+  assert.deepEqual(params.runtimeWorkspaceRoots, [destination]);
+  await reply("thread/unsubscribe", {});
+  await reply("thread/list", { data: [thread] });
+  project.roots = [{ path: destination }];
+  await reply("project/update", { project });
+  await reply("project/read", { project });
+  const response = await waitForMessage(messages, item => item.id === "move");
+  assert.deepEqual(response.result, { verified: true, destination, threadIds: [thread.id] });
+});

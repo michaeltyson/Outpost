@@ -121,6 +121,14 @@ Keep the Mac awake and connected. Start with a working local pairing and an exis
 2. Select the Mac's tunnel address, enter the iPhone's VPN address and choose the provider label. Use the addresses inside the tunnel. Keep Outpost open on the iPhone during **Check connection**. Before pairing, use **Check Mac setup**.
 3. On the iPhone, turn Wi-Fi off, keep the VPN connected and choose **Settings → Remote access → Test connection**. Turn Wi-Fi back on and confirm the Mac reports **Direct Wi-Fi** again with **Prefer direct Wi-Fi** enabled.
 
+## Relocate a project folder
+
+After moving or renaming a folder on your Mac, wait for its chats to finish. On the phone, press and hold the old sidebar folder, choose **Relocate Folder…**, open the new location and tap **Use**. Check both paths and tap **Relocate**.
+
+Use an updated Mac companion and local Codex runtime. Close chats in the folder first. If Codex still has a chat loaded, wait for it to release the chat before retrying. The Mac resumes each matching chat without starting a turn, checks its working directory and runtime workspace roots, and verifies the saved chat list and project registration. Codex keeps the original chat IDs and history. The bridge also saves verified routes in its local state directory so another phone can use them.
+
+This applies to the exact folder. Subfolders, separate worktrees, files and open shells stay where they are. If interrupted, refresh and repeat the same move. Some chats may already have moved. The Mac retains their IDs for verification on retry.
+
 ## Use the terminal
 
 If you built the Mac app with terminal support, choose **Allow Terminal…** in the Mac menu after pairing. This grants the paired phone shell access as your Mac user. The thread's folder is a starting directory, not a security boundary.

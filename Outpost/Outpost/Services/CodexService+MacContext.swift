@@ -677,7 +677,7 @@ extension CodexService {
                 guard !deletedThreadIDs.contains(cachedThread.id) else {
                     return nil
                 }
-                var restoredThread = cachedThread
+                var restoredThread = relocatedThread(cachedThread)
                 restoredThread.syncState = archivedThreadIDs.contains(restoredThread.id)
                     ? .archivedLocal
                     : .live
