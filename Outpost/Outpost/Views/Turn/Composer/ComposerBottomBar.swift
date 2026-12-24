@@ -102,6 +102,7 @@ struct ComposerBottomBar: View {
                 leadingControls
             }
 
+            CodexVoiceButton()
             ComposerVoiceButton(
                 presentation: voiceButtonPresentation,
                 onTap: onTapVoice,

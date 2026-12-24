@@ -115,10 +115,11 @@ struct TurnComposerView: View {
 
     // Square hit target for the resting capsule's "+", mic, and send/stop
     // controls. The extra 2pt keeps the closed capsule comfortable to tap.
-    private let collapsedControlTapTarget: CGFloat = 34
+    static let restingControlSize: CGFloat = 34
+    private var collapsedControlTapTarget: CGFloat { Self.restingControlSize }
     // Extra inset applied to the resting capsule (and the accessory row above
     // it, so the two stay flush) on top of the composer's own 12pt margins.
-    private static let collapsedComposerInset: CGFloat = 24
+    static let collapsedComposerInset: CGFloat = 24
     private let expandedPlainTextMaxVisibleLines: CGFloat = 6
     private let expandedAccessoryTextMaxVisibleLines: CGFloat = 4
 
@@ -343,6 +344,7 @@ struct TurnComposerView: View {
                     }
 
                     if showsCollapsedComposer {
+                        CodexVoiceButton()
                         ComposerVoiceButton(
                             presentation: voiceButtonPresentation,
                             onTap: onTapVoice,

@@ -1444,7 +1444,9 @@ struct ContentView: View {
         guard activeNewChatDraftRoute == route || navigationPath.contains(.newChatDraft(route)) else { return }
         isOpeningNewChatFromSidebar = false
         restoreSidebarRoot = false
-        threadIDsAwaitingInitialAssistantResponse.insert(thread.id)
+        if !codex.voiceSession.opening(thread.id) {
+            threadIDsAwaitingInitialAssistantResponse.insert(thread.id)
+        }
         selectedThread = thread
         codex.activeThreadId = thread.id
         codex.markThreadAsViewed(thread.id)

@@ -12,6 +12,9 @@ struct TurnTimelineProjection {
 }
 
 enum TurnTimelineReducer {
+    // Older bridges cached the voice flush instruction as a plain user row,
+    // without its source tag. Match only the complete standalone instruction.
+    private static let voiceFlushInstruction = "The user just ended their realtime session. Here is the remaining handoff/transcript tail. You probably do not have to do anything; acknowledge the handoff unless the transcript itself asks for something."
     private static let largeTextDedupeByteLimit = 64_000
     private static let smallWhitespaceScanByteLimit = 512
 
@@ -400,6 +403,10 @@ enum TurnTimelineReducer {
             return nil
         }
         let text = message.text
+        if message.role == .user, message.kind == .chat, message.deliveryState == .confirmed,
+           message.attachments.isEmpty, text == voiceFlushInstruction {
+            return nil
+        }
         guard message.role == .assistant, message.kind == .chat, message.attachments.isEmpty,
               text.hasPrefix("Message Type:"),
               let match = agentHeader.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),

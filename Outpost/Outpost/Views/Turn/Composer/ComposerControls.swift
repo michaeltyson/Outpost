@@ -119,6 +119,7 @@ struct ComposerAttachmentMenu: View {
 // The composer mic. Routes every voice state (idle glyph, circular background,
 // progress spinner) through the same icon pipeline as the rest of the chrome.
 struct ComposerVoiceButton: View {
+    @Environment(\.codexVoiceActive) private var voiceActive
     let presentation: TurnComposerVoiceButtonPresentation
     let onTap: () -> Void
     var circleDiameter: CGFloat = 32
@@ -140,7 +141,7 @@ struct ComposerVoiceButton: View {
                 label
             }
         }
-        .disabled(presentation.isDisabled)
+        .disabled(presentation.isDisabled || voiceActive)
         .accessibilityLabel(presentation.accessibilityLabel)
     }
 

@@ -7,6 +7,7 @@
 // Depends on: SwiftUI, PhotosUI, CodexService, TurnComposerHostView,
 //             SidebarNewChatProjectPickerSheet, SidebarLocalFolderBrowserSheet
 
+import AVFoundation
 import PhotosUI
 import SwiftUI
 import UIKit
@@ -74,6 +75,10 @@ struct NewChatDraftView: View {
     let onOpenThread: @MainActor @Sendable (CodexThread) -> Void
 
     @State private var viewModel = TurnViewModel()
+    @State private var requestedVoice = false
+    @State private var confirmVoice = false
+    @State private var creatingVoiceChat: UUID?
+    @State private var voiceError: String?
     @State private var isInputFocused = false
     @State private var terminalToggle = 0
     @State private var hasAutoFocusedComposer = false
@@ -146,6 +151,15 @@ struct NewChatDraftView: View {
         .modifier(InlineTerminal(context:.draft(route.id), directory:selectedProjectPath,
                                  toggle:terminalToggle, composerFocused:$isInputFocused))
         .ignoresSafeArea(.container, edges: hidesTitle ? .top : [])
+        .modifier(NewVoiceChatPrompt(requested: $requestedVoice, confirming: $confirmVoice,
+                                      error: $voiceError, worktree: createsWorktree,
+                                      start: createVoiceChat))
+        .disabled(creatingVoiceChat != nil)
+        .overlay {
+            if creatingVoiceChat != nil {
+                ProgressView("Opening voice chat…").padding().background(.regularMaterial, in: .rect(cornerRadius: 16))
+            }
+        }
         .navigationTitle(hidesTitle ? "" : "New thread")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -243,6 +257,10 @@ struct NewChatDraftView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase != .active else { return }
+            if phase == .background {
+                creatingVoiceChat = nil
+                codex.voiceSession.cancelNavigation()
+            }
             handleVoiceScenePhaseChange(phase)
             viewModel.saveLifecycleLocalDraft(codex: codex, threadID: route.id)
         }
@@ -313,6 +331,7 @@ struct NewChatDraftView: View {
             }
         }
         .onDisappear {
+            creatingVoiceChat = nil
             handleVoiceViewDisappear()
         }
         .animation(.easeInOut(duration: 0.18), value: pendingDraftUserMessage?.id)
@@ -990,6 +1009,7 @@ struct NewChatDraftView: View {
                 onSend: sendDraft,
                 showsSecondaryBar: true
             )
+            .environment(\.startCodexVoice, canCreateVoiceChat ? $requestedVoice : nil)
         }
         .animation(.easeInOut(duration: 0.18), value: voiceRecoveryPresentation?.snapshot.summary)
         .animation(.easeInOut(duration: 0.18), value: voiceInput.isInputActive)
@@ -1102,22 +1122,78 @@ struct NewChatDraftView: View {
         }
     }
 
+    private var createsWorktree: Bool {
+        draftRuntimeMode == .newWorktree && showsGitContextRows && selectedProjectPath != nil
+    }
+
+    private var canCreateVoiceChat: Bool {
+        selectedRuntimeProvider == .codex && codex.isInitialized && codex.isConnected
+            && !isVoiceInputActive && !codex.voiceSession.blocksPromotion && !viewModel.isSending
+            && !viewModel.hasBlockingAttachmentState && creatingVoiceChat == nil
+    }
+
+    private func openCreatedThread(_ thread: CodexThread) {
+        if let source = codex.terminalWorkspace(.draft(route.id)),
+           let destination = codex.terminalWorkspace(.thread(thread.id)) {
+            do { try codex.pairedTerminals.workspaces.promote(source, to: destination) }
+            catch { codex.lastErrorMessage = "Couldn’t link the draft terminal. Open it from All Terminals." }
+        }
+        onOpenThread(thread)
+    }
+
+    private func createVoiceChat() {
+        guard canCreateVoiceChat else { return }
+        let token = UUID()
+        creatingVoiceChat = token
+        isInputFocused = false
+        let generation = codex.voiceConnectionGeneration
+        let path = selectedProjectPath
+        let project = selectedProjectID
+        let worktree = createsWorktree
+        let branch = selectedWorktreeBaseBranch ?? (viewModel.currentGitBranch.isEmpty ? nil : viewModel.currentGitBranch)
+        Task { @MainActor in
+            defer { if creatingVoiceChat == token { creatingVoiceChat = nil } }
+            do {
+                let status = try await codex.sendRequest(method: "outpost/voice/status", params: .object([:]),
+                                                         timeoutNanoseconds: 5_000_000_000)
+                guard creatingVoiceChat == token, generation == codex.voiceConnectionGeneration else { return }
+                guard status.result?.objectValue?["version"]?.intValue == 1 else {
+                    voiceError = "Update the Mac companion and Codex to use voice."
+                    return
+                }
+                let allowed = await AVAudioApplication.requestRecordPermission()
+                guard creatingVoiceChat == token, generation == codex.voiceConnectionGeneration else { return }
+                guard allowed else { voiceError = "Allow microphone access for Outpost in Settings."; return }
+                let thread = try await VoiceChatCreation.$valid.withValue({
+                    creatingVoiceChat == token && generation == codex.voiceConnectionGeneration
+                }) {
+                    if worktree, let path {
+                        return try await WorktreeFlowCoordinator.startNewWorktreeChat(
+                            preferredProjectPath: path, baseBranch: branch, codex: codex)
+                    }
+                    return try await codex.startThreadIfReady(preferredProjectPath: path, preferredProjectID: project)
+                }
+                guard creatingVoiceChat == token, generation == codex.voiceConnectionGeneration else { return }
+                viewModel.saveLocalDraft(codex: codex, threadID: thread.id)
+                codex.setComposerDraft(nil, for: route.id, persistToDisk: true)
+                viewModel.clearComposer()
+                codex.voiceSession.openAfterNavigation(thread.id, on: codex)
+                openCreatedThread(thread)
+            } catch {
+                if creatingVoiceChat == token { voiceError = "Couldn’t create a voice chat. Check the Mac connection and selected project." }
+            }
+        }
+    }
+
     private func sendDraft() {
-        guard !isVoiceInputActive else { return }
+        guard creatingVoiceChat == nil, !isVoiceInputActive else { return }
         guard selectedRuntimeProvider == .codex || selectedOpenCodeModel != nil else { return }
         let frozenProvider = selectedRuntimeProvider
         let frozenOpenCodeModelID = selectedRuntimeProvider == .opencode ? selectedOpenCodeModelID : nil
         let frozenOpenCodeVariantID = selectedRuntimeProvider == .opencode ? selectedOpenCodeVariantID : nil
         isInputFocused = false
 
-        let draftKey = codex.terminalWorkspace(.draft(route.id))
-        let openThread: @MainActor @Sendable (CodexThread) -> Void = { thread in
-            if let draftKey, let destination = codex.terminalWorkspace(.thread(thread.id)) {
-                do { try codex.pairedTerminals.workspaces.promote(draftKey, to:destination) }
-                catch { codex.lastErrorMessage = "Couldn’t link the draft terminal. Open it from All Terminals." }
-            }
-            onOpenThread(thread)
-        }
+        let openThread: @MainActor @Sendable (CodexThread) -> Void = openCreatedThread
 
         // Worktree mode defers everything to first send: the managed worktree
         // is cut from the chosen base branch only when a message actually goes out.

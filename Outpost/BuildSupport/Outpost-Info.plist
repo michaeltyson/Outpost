@@ -54,7 +54,7 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Outpost needs local network access to connect to your Codex app-server running on your Mac.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Outpost uses the microphone to dictate messages on this device.</string>
+	<string>Outpost uses the microphone for on-device dictation and sends audio to OpenAI when you start Codex voice mode.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Outpost converts speech into text on this device while you dictate.</string>
 	<key>NSBonjourServices</key>

@@ -10,6 +10,17 @@ import SwiftUI
 @testable import Outpost
 
 final class TurnTimelineReducerTests: XCTestCase {
+    func testCachedVoiceFlushHidesOnlyTheStandaloneUserInstruction() {
+        let instruction = "The user just ended their realtime session. Here is the remaining handoff/transcript tail. You probably do not have to do anything; acknowledge the handoff unless the transcript itself asks for something."
+        let rows = [
+            makeMessage(id: "voice", threadID: "t", role: .user, text: "Check CI."),
+            makeMessage(id: "flush", threadID: "t", role: .user, text: instruction),
+            makeMessage(id: "reply", threadID: "t", role: .assistant, text: instruction),
+            makeMessage(id: "quote", threadID: "t", role: .user, text: "What does this mean? " + instruction)
+        ]
+        XCTAssertEqual(TurnTimelineReducer.project(messages: rows).messages.map(\.id), ["voice", "reply", "quote"])
+    }
+
     func testAgentRoutingHeadersOnlyAffectAssistantPresentation() {
         let header = "Message Type: MESSAGE\nTask name: /root\nSender: /root/shared\nPayload:\n"
         let messages = [

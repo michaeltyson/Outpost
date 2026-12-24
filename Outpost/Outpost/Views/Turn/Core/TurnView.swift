@@ -237,6 +237,14 @@ struct TurnView: View {
                 }
             )
         .modifier(inlineTerminal)
+        // The expanded terminal clips the conversation and its composer.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if expanded, codex.voiceSession.threadID == thread.id {
+                voiceBar(activeTurnID: activeTurnID, isThreadRunning: isThreadRunning)
+            }
+        }
+        .modifier(VoiceModeComposer(thread: resolvedThread, dictation: voiceInput,
+                                    dismissKeyboard: dismissVoiceInputFocus))
         // Expand the panel before it measures and clips the conversation.
         .ignoresSafeArea(.container, edges: hidesTitle ? .top : [])
         .environment(\.openURL, OpenURLAction { url in
@@ -936,18 +944,23 @@ struct TurnView: View {
             let isDismissing = viewModel.isStructuredPlanPromptDismissing(request.requestID, codex: codex)
 
             if !isDismissed {
-                StructuredUserInputCard(
-                    request: request,
-                    isInteractionLocked: isDismissing,
-                    secondaryActionTitle: isDismissing ? "Closing..." : "ESC",
-                    onSecondaryAction: isDismissing ? nil : {
-                        isInputFocused = true
-                        viewModel.dismissStructuredPlanPrompt(message, codex: codex, threadID: thread.id)
+                VStack(spacing: 8) {
+                    StructuredUserInputCard(
+                        request: request,
+                        isInteractionLocked: isDismissing,
+                        secondaryActionTitle: isDismissing ? "Closing..." : "ESC",
+                        onSecondaryAction: isDismissing ? nil : {
+                            isInputFocused = true
+                            viewModel.dismissStructuredPlanPrompt(message, codex: codex, threadID: thread.id)
+                        }
+                    )
+                    .id(request.requestID)
+                    .padding(.horizontal, 12)
+                    .padding(.top, 4)
+                    if codex.voiceSession.threadID == thread.id {
+                        voiceBar(activeTurnID: activeTurnID, isThreadRunning: renderSnapshot.isThreadRunning)
                     }
-                )
-                .id(request.requestID)
-                .padding(.horizontal, 12)
-                .padding(.top, 4)
+                }
             } else {
                 composerWithSubagentAccessory(
                     currentThread: currentThread,
@@ -1551,8 +1564,35 @@ struct TurnView: View {
         return codex.thread(for: parentThreadId)
     }
 
+    private func voiceBar(activeTurnID: String?, isThreadRunning: Bool) -> some View {
+        VoiceCallBar(call: codex.voiceSession, activeTurnID: activeTurnID,
+                     isThreadRunning: isThreadRunning, isSending: viewModel.isSending) { turnID in
+            viewModel.interruptTurn(turnID, codex: codex, threadID: thread.id)
+        }
+    }
+
     @ViewBuilder
     private func composerWithSubagentAccessory(
+        currentThread: CodexThread,
+        activeTurnID: String?,
+        isThreadRunning: Bool,
+        isEmptyThread: Bool,
+        isWorktreeProject: Bool,
+        activeFileChangeStatus: FileChangeStatusSnapshot?,
+        showsGitControls: Bool,
+        gitWorkingDirectory: String?
+    ) -> some View {
+        if codex.voiceSession.threadID == thread.id {
+            voiceBar(activeTurnID: activeTurnID, isThreadRunning: isThreadRunning)
+        } else {
+            textComposer(currentThread: currentThread, activeTurnID: activeTurnID,
+                         isThreadRunning: isThreadRunning, isEmptyThread: isEmptyThread,
+                         isWorktreeProject: isWorktreeProject, activeFileChangeStatus: activeFileChangeStatus,
+                         showsGitControls: showsGitControls, gitWorkingDirectory: gitWorkingDirectory)
+        }
+    }
+
+    private func textComposer(
         currentThread: CodexThread,
         activeTurnID: String?,
         isThreadRunning: Bool,
@@ -1645,6 +1685,7 @@ struct TurnView: View {
 
     // Switches the mic button between preparation, recording, and finalization states.
     private func handleVoiceButtonTap() {
+        guard !codex.voiceSession.active else { return }
         dismissVoiceInputFocus()
         voiceInput.handleButtonTap(viewModel: viewModel) { final in
             viewModel.saveLocalDraft(codex: codex, threadID: thread.id, persistToDisk: final)
@@ -1652,10 +1693,14 @@ struct TurnView: View {
     }
 
     private func handleVoiceScenePhaseChange(_ phase: ScenePhase) {
-        if phase == .background { voiceInput.finish() }
+        if phase == .background {
+            voiceInput.finish()
+            if codex.voiceSession.threadID == thread.id { codex.voiceSession.end() }
+        }
     }
 
     private func handleVoiceViewDisappear() {
+        if codex.voiceSession.threadID == thread.id { codex.voiceSession.end() }
         if scenePhase == .active { voiceInput.cancelInputIfNeeded() }
         else { voiceInput.finish() }
     }
