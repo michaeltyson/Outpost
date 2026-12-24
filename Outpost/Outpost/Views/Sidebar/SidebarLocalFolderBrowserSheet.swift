@@ -361,9 +361,9 @@ private struct SidebarLocalFolderEntriesSection: View {
             onSelect(entry.path)
         } label: {
             SidebarLocalFolderRow(
-                iconSystemName: entry.isSymlink ? "folder.badge.gearshape" : "folder",
+                iconSystemName: entry.isSymlink ? "link" : "folder",
                 title: entry.name,
-                subtitle: entry.path
+                subtitle: entry.isSymlink ? "Symbolic link → \(entry.path)" : entry.path
             )
         }
     }

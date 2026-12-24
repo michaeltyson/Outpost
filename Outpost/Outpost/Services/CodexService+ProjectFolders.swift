@@ -12,8 +12,9 @@ struct CodexProjectLocation: Identifiable, Equatable, Sendable {
     let path: String
 }
 
-struct CodexProjectDirectoryEntry: Identifiable, Equatable, Sendable {
-    var id: String { path }
+struct CodexProjectDirectoryEntry: Identifiable, Hashable, Sendable {
+    // The bridge resolves symlinks, so a link and its target can share a path.
+    var id: Self { self }
     let name: String
     let path: String
     let isSymlink: Bool
@@ -95,7 +96,9 @@ extension CodexService {
             throw CodexServiceError.invalidResponse("project/searchDirectories response missing entries")
         }
 
-        return rawEntries.compactMap(Self.decodeProjectDirectoryEntry)
+        // Recursive search can return identical links from different parents.
+        var seen = Set<CodexProjectDirectoryEntry>()
+        return rawEntries.compactMap(Self.decodeProjectDirectoryEntry).filter { seen.insert($0).inserted }
     }
 
     // Creates a child folder on the Mac and returns the created absolute path.

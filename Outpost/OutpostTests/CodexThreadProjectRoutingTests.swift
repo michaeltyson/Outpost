@@ -372,6 +372,13 @@ final class CodexThreadProjectRoutingTests: XCTestCase {
         XCTAssertNil(service.thread(for: "quick-chat")?.gitWorkingDirectory)
     }
 
+    func testFolderLinksHaveSeparateIdentitiesFromResolvedTarget() {
+        let target = CodexProjectDirectoryEntry(name: "Project", path: "/Project", isSymlink: false)
+        let link = CodexProjectDirectoryEntry(name: "Alias", path: target.path, isSymlink: true)
+        let other = CodexProjectDirectoryEntry(name: "Project", path: target.path, isSymlink: true)
+        XCTAssertEqual(Set([target.id, link.id, other.id]).count, 3)
+    }
+
     private func makeService(defaults: UserDefaults? = nil) -> CodexService {
         let resolvedDefaults: UserDefaults
         if let defaults {
