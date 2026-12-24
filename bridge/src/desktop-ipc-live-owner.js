@@ -178,6 +178,9 @@ function createDesktopIpcLiveOwner({
 
   const conversations = new Map();
   const ownedThreadIds = new Set();
+  // Optimistic turn ownership is enough for rendering, but only a daemon
+  // response can establish attachment for a native voice call.
+  const attachedThreadIds = new Set();
   // Pending local thread/start requests in FIFO order, keyed by request id with
   // the requested cwd so notification-only thread/started events pair correctly.
   const pendingThreadStartRequestIds = new Map();
@@ -297,6 +300,7 @@ function createDesktopIpcLiveOwner({
       return;
     }
     if (method === "thread/unsubscribe") {
+      invalidateAttachment(threadId);
       // The phone leaving the screen releases idle threads, but a thread whose
       // local turn is still executing stays owned: dropping it mid-run lets
       // fallback mirrors and Desktop routing corrupt the timeline on reopen.
@@ -395,6 +399,7 @@ function createDesktopIpcLiveOwner({
         const cachedThread = cachedThreadsByThreadId.get(requestedThreadId);
         const hasResumeHistory = Array.isArray(thread.turns) && thread.turns.length > 0;
         const hasCachedHistory = Array.isArray(cachedThread?.turns) && cachedThread.turns.length > 0;
+        attachedThreadIds.add(requestedThreadId);
         markOwnedThread(requestedThreadId);
         if (!hasResumeHistory && hasCachedHistory) {
           upsertConversationFromThread(cachedThread);
@@ -414,6 +419,9 @@ function createDesktopIpcLiveOwner({
       pendingThreadStartRequestIds.delete(responseId);
       const thread = readThreadFromResponse(message);
       if (thread?.id) {
+        if (!message.error && message.result?.remodexDesktopIpcMirror !== true) {
+          attachedThreadIds.add(thread.id);
+        }
         markOwnedThread(thread.id);
         upsertConversationFromThread(thread);
         scheduleSnapshot(thread.id);
@@ -504,6 +512,7 @@ function createDesktopIpcLiveOwner({
     announcedReadStateThreadIds.clear();
     pendingReadStateByThreadId.clear();
     ownedThreadIds.clear();
+    attachedThreadIds.clear();
     conversations.clear();
     ipc.close();
   }
@@ -807,6 +816,13 @@ function createDesktopIpcLiveOwner({
     }
   }
 
+  function invalidateAttachment(threadId) {
+    attachedThreadIds.delete(threadId);
+    for (const [requestId, target] of pendingThreadResumeRequestIds) {
+      if (target === threadId) pendingThreadResumeRequestIds.delete(requestId);
+    }
+  }
+
   function removeOwnedThread(threadId, { broadcastRemoval = false, reason = "", skipArchiveMetadataBroadcast = false } = {}) {
     const normalizedThreadId = readString(threadId);
     if (!normalizedThreadId) {
@@ -819,6 +835,7 @@ function createDesktopIpcLiveOwner({
       });
     }
     ownedThreadIds.delete(normalizedThreadId);
+    invalidateAttachment(normalizedThreadId);
     conversations.delete(normalizedThreadId);
     cachedThreadsByThreadId.delete(normalizedThreadId);
     pendingThreadHydrationsByThreadId.delete(normalizedThreadId);
@@ -1973,6 +1990,9 @@ function createDesktopIpcLiveOwner({
     },
     // True while the bridge's app-server stream is authoritative for this
     // thread; used to keep fallback mirrors (rollout tail) silent.
+    isThreadAttached(threadId) {
+      return attachedThreadIds.has(threadId);
+    },
     isThreadOwned(threadId) {
       return ownedThreadIds.has(readString(threadId));
     },
@@ -2078,6 +2098,7 @@ function createDisabledDesktopIpcLiveOwner() {
     observeInbound() {},
     observeOutbound() {},
     stopAll() {},
+    isThreadAttached() { return false; },
     isThreadOwned() {
       return false;
     },

@@ -5277,3 +5277,30 @@ test("a daemon request cannot consume the pending phone resume with the same ID"
   owner.observeOutbound(null, { id: 7, result: { thread } });
   assert.equal(owner.isThreadOwned(thread.id), true);
 });
+
+test("optimistic turn ownership cannot authorize voice before a confirmed local attachment", (t) => {
+  const owner = createDesktopIpcLiveOwner({
+    sharedDaemon: true, socketPath: () => [],
+    async sendCodexRequest() { return {}; }, sendRawCodexMessage() {},
+  });
+  t.after(() => owner.stopAll());
+  const threadId = "test-chat";
+  const thread = { id: threadId, turns: [] };
+  owner.observeInbound(null, { id: 1, method: "turn/interrupt", params: { threadId } });
+  assert.equal(owner.isThreadOwned(threadId), true);
+  assert.equal(owner.isThreadAttached(threadId), false);
+  owner.observeInbound(null, { id: 2, method: "thread/resume", params: { threadId } });
+  owner.observeOutbound(null, { id: 2, result: { thread, remodexDesktopIpcMirror: true } });
+  assert.equal(owner.isThreadAttached(threadId), false);
+  owner.observeInbound(null, { id: 3, method: "thread/resume", params: { threadId } });
+  owner.observeOutbound(null, { id: 3, result: { thread } });
+  assert.equal(owner.isThreadAttached(threadId), true);
+  owner.observeInbound(null, { id: 4, method: "thread/resume", params: { threadId } });
+  owner.observeInbound(null, { id: 5, method: "thread/unsubscribe", params: { threadId } });
+  owner.observeOutbound(null, { id: 4, result: { thread } });
+  assert.equal(owner.isThreadAttached(threadId), false);
+  owner.observeInbound(null, { id: 6, method: "thread/resume", params: { threadId } });
+  owner.observeOutbound(null, { method: "thread/deleted", params: { threadId } });
+  owner.observeOutbound(null, { id: 6, result: { thread } });
+  assert.equal(owner.isThreadAttached(threadId), false);
+});

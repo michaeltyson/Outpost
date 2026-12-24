@@ -917,13 +917,28 @@ test("same-session relay replays keep live notifications untagged", () => {
     undefined
   );
 
+  const sendVoice = secureTransport.liveVoiceSender();
+  const answer = { method: "outpost/voice/event", params: { sdp: "synthetic-offer" } };
+  assert.equal(sendVoice(answer), true);
+  const live = decryptEnvelope(JSON.parse(liveWireMessages[2]), macToPhoneKey);
+  assert.deepEqual(JSON.parse(live.payloadText), answer);
+
   const replayWireMessages = [];
-  secureTransport.bindLiveSendWireMessage((message) => {
+  const rebound = message => {
     replayWireMessages.push(message);
     return true;
-  });
+  };
+  secureTransport.bindLiveSendWireMessage(rebound);
+  const previousSender = secureTransport.liveVoiceSender();
+  replayWireMessages.length = 0;
+  secureTransport.bindLiveSendWireMessage(rebound);
+  assert.equal(previousSender(answer), false);
+  assert.equal(sendVoice(answer), false);
+  assert.equal(replayWireMessages.length, 3);
+  const marker = decryptEnvelope(JSON.parse(replayWireMessages[2]), macToPhoneKey);
+  assert.equal(marker.bridgeOutboundSeq, live.bridgeOutboundSeq);
+  assert.deepEqual(JSON.parse(marker.payloadText), { method: "outpost/voice/expired", params: {} });
 
-  assert.equal(replayWireMessages.length, 2);
   const replayedNotification = decryptEnvelope(JSON.parse(replayWireMessages[0]), macToPhoneKey);
   const replayedNotificationPayload = JSON.parse(replayedNotification.payloadText);
   assert.equal(replayedNotificationPayload.method, "turn/started");

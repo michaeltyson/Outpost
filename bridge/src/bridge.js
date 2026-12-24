@@ -5,6 +5,7 @@
 // Exports: startBridge
 // Depends on: ws, crypto, os, ./bridge-status, ./bridge-config, ./codex-transport, ./rollout-watch
 
+const { createCodexVoice } = require("./codex-voice");
 const { searchSessions } = require("./session-search");
 const WebSocket = require("ws");
 const { constants: bufferConstants } = require("buffer");
@@ -904,6 +905,7 @@ function startBridge({
       sendRelayRegistrationUpdate(nextDeviceState);
     },
     onSecureSessionReady(session) {
+      voice.disconnect();
       activityStore.resetSubscriber();
       activePhoneSummary = buildActivePhoneSummary(session, deviceState);
       const lastPublishedBridgeStatus = bridgeStatusPublisher.latest();
@@ -914,6 +916,7 @@ function startBridge({
   });
   if (managed) onRevokeReady?.(() => {
     if (!secureTransport.revokePhone()) return false;
+    voice.disconnect();
     activePhoneSummary = null;
     activityStore.resetSubscriber();
     return true;
@@ -1008,9 +1011,20 @@ function startBridge({
       snapshotDebounceMs: config.desktopIpcSnapshotDebounceMs,
     })
     : null;
+  const voice = createCodexVoice({
+    request: sendCodexRequest,
+    sender: () => secureTransport.liveVoiceSender(),
+    available: () => sharedDaemon && !isShuttingDown,
+    attached: id => !pendingLocalResumeThreadIds?.has(id)
+      && !desktopIpcLiveOwner?.isThreadHandoffInProgress?.(id)
+      && !folderRelocation?.isLocked(id)
+      && (config.desktopIpcLiveSyncEnabled === false
+        ? desktopIpcActionFollower?.isLocallyAcquiredThread(id)
+        : desktopIpcLiveOwner?.isThreadAttached(id)),
+  });
   const folderRelocation = !config.codexEndpoint && createFolderRelocation({
     request: sendCodexRequest,
-    isDesktopBusy: id => desktopIpcActionFollower?.hasLiveThreadState?.(id)
+    isDesktopBusy: id => voice.busy(id) || desktopIpcActionFollower?.hasLiveThreadState?.(id)
       || desktopIpcLiveOwner?.isThreadHandoffInProgress?.(id),
   });
   let contextUsageWatcher = null;
@@ -1124,6 +1138,7 @@ function startBridge({
   }
 
   function prepareBridgeShutdown() {
+    voice.disconnect();
     for (const search of sessionSearches.values()) search.abort();
     isShuttingDown = true;
     historyWorker.close();
@@ -1288,6 +1303,7 @@ function startBridge({
 
     nextSocket.on("close", (code) => {
       if (socket === nextSocket) {
+        voice.disconnect();
         secureTransport.cancelRoutes?.();
         clearRelayWatchdog();
       }
@@ -1326,6 +1342,7 @@ function startBridge({
   codex.onMessage(handleCodexMessage);
 
   function handleCodexMessage(message, parsedMessage = parseBridgeMessage(message)) {
+    if (voice.observe(parsedMessage)) return;
     // Streaming deltas make this the hottest path in the bridge: parse the
     // envelope once and share the read-only object with every observer.
     // The daemon may ask every subscriber about a turn started elsewhere.
@@ -1343,7 +1360,8 @@ function startBridge({
       && parsedMessage.params?.threadSettings) {
       threadRuntimeSettingsStore.observe(parsedMessage.params.threadId, parsedMessage.params.threadSettings);
     }
-    if (parsedMessage?.method === "thread/closed" || parsedMessage?.method === "thread/archived") {
+    if (parsedMessage?.method === "thread/closed" || parsedMessage?.method === "thread/archived"
+        || parsedMessage?.method === "thread/deleted") {
       desktopIpcActionFollower?.releaseLocallyAcquiredThread(parsedMessage.params?.threadId);
     }
     // The daemon broadcasts starts from other clients, including in the
@@ -1448,6 +1466,7 @@ function startBridge({
       delete parsedMessage.result.outpostManualConfirmation;
       rawMessage = JSON.stringify(parsedMessage);
     }
+    if (voice.handle(parsedMessage)) return;
     if (parsedMessage?.method === "outpost/approvalState") {
       if (!secureTransport.isRouteSession?.()) {
         sendApplicationResponse(createJsonRpcErrorResponse(
@@ -1595,7 +1614,7 @@ function startBridge({
       updateBridgePreferences,
       sharedDaemon,
       withThreadHandoff: pendingLocalResumeThreadIds && desktopIpcLiveOwner ? (threadId, openThread) => {
-        if (pendingLocalResumeThreadIds.has(threadId)) {
+        if (pendingLocalResumeThreadIds.has(threadId) || voice.busy(threadId)) {
           throw Object.assign(new Error("Wait for this chat to finish reopening, then try again."), {
             errorCode: "handoff_thread_busy",
           });
@@ -1678,6 +1697,9 @@ function startBridge({
   function forwardInboundRequestToCodex(rawMessage) {
     const codexRequest = normalizeTurnStartForCodex(rawMessage);
     const parsedRequest = parseBridgeMessage(codexRequest);
+    if (config.desktopIpcLiveSyncEnabled === false && parsedRequest?.method === "thread/unsubscribe") {
+      desktopIpcActionFollower?.releaseLocallyAcquiredThread(parsedRequest.params?.threadId);
+    }
     if (parsedRequest?.id != null
       && (parsedRequest.method === "thread/start" || parsedRequest.method === "thread/fork")) {
       pendingLocalThreadCreationRequestsById.set(String(parsedRequest.id), parsedRequest.method);

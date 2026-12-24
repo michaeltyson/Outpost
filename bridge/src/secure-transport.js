@@ -61,6 +61,7 @@ function createBridgeSecureTransport({
   const routeCandidates = new Map();
   let provisionalRoute = null;
   let liveSendWireMessage = null;
+  let wireGeneration = 0;
   // Tracks the highest bridge seq the phone has definitely acked, so replay
   // decisions never depend on best-effort local socket writes.
   let lastRelayedBridgeOutboundSeq = 0;
@@ -131,16 +132,7 @@ function createBridgeSecureTransport({
       return;
     }
 
-    const bufferEntry = {
-      bridgeOutboundSeq: nextBridgeOutboundSeq,
-      payloadText: normalizedPayload,
-      sizeBytes: Buffer.byteLength(normalizedPayload, "utf8"),
-    };
-    nextBridgeOutboundSeq += 1;
-    outboundBuffer.push(bufferEntry);
-    outboundBufferBytes += bufferEntry.sizeBytes;
-    trimOutboundBuffer();
-
+    const bufferEntry = retainOutbound(normalizedPayload);
     const liveSessionSender = activeSession?.sendWireMessage;
     const effectiveSendWireMessage = typeof liveSessionSender === "function"
       ? liveSessionSender
@@ -148,6 +140,30 @@ function createBridgeSecureTransport({
     if (activeSession?.isResumed && typeof effectiveSendWireMessage === "function") {
       sendBufferedEntry(bufferEntry, effectiveSendWireMessage);
     }
+  }
+
+  // Capture the authenticated recipient before asynchronous negotiation. Never
+  // deliver an old answer to a replacement phone or retain it for replay.
+  function liveVoiceSender() {
+    const generation = wireGeneration;
+    const recipient = activeSession;
+    const wire = recipient?.sendWireMessage;
+    return message => {
+      if (generation !== wireGeneration || !recipient?.isResumed || activeSession !== recipient ||
+          typeof wire !== "function" || recipient.sendWireMessage !== wire) return false;
+      const payloadText = JSON.stringify(message);
+      // A missed live message must still occupy its sequence on resume.
+      const { bridgeOutboundSeq } = retainOutbound('{"method":"outpost/voice/expired","params":{}}');
+      return sendBufferedEntry({ bridgeOutboundSeq, payloadText }, wire);
+    };
+  }
+
+  function retainOutbound(payloadText) {
+    const entry = { bridgeOutboundSeq: nextBridgeOutboundSeq++, payloadText, sizeBytes: Buffer.byteLength(payloadText) };
+    outboundBuffer.push(entry);
+    outboundBufferBytes += entry.sizeBytes;
+    trimOutboundBuffer();
+    return entry;
   }
 
   function isSecureChannelReady() {
@@ -955,6 +971,7 @@ function createBridgeSecureTransport({
   }
 
   function bindLiveSendWireMessage(sendWireMessage) {
+    wireGeneration += 1;
     liveSendWireMessage = sendWireMessage;
     if (activeSession) {
       activeSession.sendWireMessage = sendWireMessage;
@@ -1213,6 +1230,7 @@ function createBridgeSecureTransport({
     isRouteSession,
     revokePhone,
     isSecureChannelReady,
+    liveVoiceSender,
     queueOutboundApplicationMessage,
   };
 }

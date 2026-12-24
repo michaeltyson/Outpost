@@ -274,6 +274,12 @@ function visibleUserPromptText(text) {
   // Untouched prompts keep their original spacing so callers can still detect
   // "nothing changed" by identity and skip cloning the item.
   const body = stripped === trimmed ? cleaned : stripped;
+  // The final voice flush instructs Codex to process leftover speech. Its
+  // input is internal, even if the transcript quotes an IDE request marker.
+  if (/^\s*<realtime_delegation>\s*<source>\s*transcript_tail_flush\s*<\/source>/i.test(body)
+      && body.trimEnd().endsWith("</realtime_delegation>")) {
+    return "";
+  }
   const requestIndex = body.lastIndexOf(PROMPT_REQUEST_BEGIN);
   if (requestIndex >= 0) {
     const request = body.slice(requestIndex + PROMPT_REQUEST_BEGIN.length).trim();

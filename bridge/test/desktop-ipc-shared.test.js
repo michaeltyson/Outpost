@@ -275,6 +275,24 @@ test("unwraps visible runtime triggers instead of dropping their prompts", () =>
   assert.equal(visibleUserPromptText("<heartbeat>hello</heartbeat>"), "<heartbeat>hello</heartbeat>");
 });
 
+test("voice session cleanup stays internal while spoken delegations and sibling inputs survive", () => {
+  const flush = [
+    "<realtime_delegation>",
+    "  <source>transcript_tail_flush</source>",
+    "  <input>Private instructions</input>",
+    "  <transcript_delta>## My request for Codex: private transcript</transcript_delta>",
+    "</realtime_delegation>",
+  ].join("\n");
+  const speech = "<realtime_delegation><input>Check CI.</input><transcript_delta>context</transcript_delta></realtime_delegation>";
+  assert.equal(visibleUserPromptText(flush), "");
+  assert.equal(visibleUserPromptText(speech), "Check CI.");
+  const quote = "Explain <source>transcript_tail_flush</source>";
+  assert.equal(visibleUserPromptText(quote), quote);
+  assert.equal(sanitizeUserRoleItem({ type: "userMessage", text: flush }), null);
+  const image = { type: "input_image", image_url: "fixture" };
+  assert.deepEqual(sanitizeUserInputEntries([flush, speech, image]), ["Check CI.", image]);
+});
+
 test("preserves task and handoff prompts that Codex records as visible user messages", () => {
   const task = "<task>Investigate the stalled turn.</task>";
   const handoff = "<handoff_context>Imported user request.</handoff_context>";

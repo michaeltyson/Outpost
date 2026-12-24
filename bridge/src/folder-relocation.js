@@ -203,7 +203,7 @@ function createFolderRelocation({
     }
   }
 
-  return { relocate, route, observe };
+  return { relocate, route, observe, isLocked: id => locked.has(id) };
 }
 
 module.exports = { createFolderRelocation };
