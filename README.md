@@ -1,4 +1,7 @@
-<img src="Outpost/Outpost/Assets.xcassets/AppLogo.imageset/Outpost.svg" width="88" alt="Outpost lookout tower">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Docs/outpost-dark.svg">
+  <img src="Outpost/Outpost/Assets.xcassets/AppLogo.imageset/Outpost.svg" width="88" alt="Outpost lookout tower">
+</picture>
 
 # Outpost
 
@@ -8,15 +11,25 @@ Install Outpost on your Mac and iPhone, then scan a QR code to pair them over Wi
 
 There's no Outpost account or subscription. Codex still uses your own sign-in, provider and usage limits.
 
+![Outpost in landscape with a project sidebar and a Codex conversation about offline trail maps](Docs/outpost-preview.png)
+
+*Generated preview of Outpost on iPhone with fictional projects and chat history.*
+
 ## What you'll need
 
-- An Apple silicon Mac with [Codex CLI](https://github.com/openai/codex) installed and signed in.
-- An iPhone running iOS 18.6 or later on the same trusted network.
-- Xcode and an Apple development team that can sign the iPhone app and widget.
+Outpost is built from source. Choose [guided setup with Codex](#set-up-with-codex) or [manual installation](#install-manually), then [pair your iPhone](#pair-your-iphone).
 
-Outpost is built from source. Codex can handle the build and guide you through the steps that need your approval.
+- **Mac** — Apple silicon, macOS 14 or later, and the full Xcode app. We tested with Xcode 27.2. Your Xcode version may require a newer macOS.
+- **Build tools** — Git, Node.js 18 or later, and npm. The optional terminal also needs Zig 0.17.0.
+- **Codex** — Install [Codex CLI](https://github.com/openai/codex) on your Mac and run `codex login` to sign in.
+- **iPhone** — iOS 18.6 or later, on the same trusted network as your Mac for initial pairing.
+- **Signing** — An Apple development team that can sign the iPhone app and widget and provision Push Notifications and Sign in with Apple for the app. The Mac build supports Developer ID or local ad hoc signing.
+
+**Clone the repository with Git.** The Mac build uses `git ls-files` to package the bridge and relay. GitHub’s **Download ZIP** omits the Git metadata that step needs.
 
 ## Set up with Codex
+
+Paste this prompt into Codex on your Mac. If you haven’t cloned the repository yet, Codex can do that for you.
 
 ```text
 Help me install Outpost on this Mac and my iPhone. If we're already in
@@ -36,24 +49,24 @@ Walk me through signing, permissions and QR pairing. Keep credentials
 and pairing codes private. Help me verify a live chat over direct Wi-Fi.
 ```
 
-## Pair your iPhone
-
-1. Open Outpost on your Mac. In the menu bar, choose the Wi-Fi or Ethernet connection that reaches your iPhone and click **Start Outpost**.
-2. Choose **At home**, then **Pair iPhone**. Scan the code in Outpost on your phone. Allow camera and Local Network access when prompted. Keep the code private.
-3. Check that the Mac menu shows **Direct Wi-Fi**. Open a project on the phone and ask Codex to summarize its README.
-
-**Before leaving home**, choose **Project folders → Add project folder…** on the Mac. Select a project you use, approve any folder prompts and click **Check again**. Outpost checks read access at startup. This list doesn't limit which folders Codex can use.
-
 ## Install manually
 
-<details>
-<summary>Build and sign both apps yourself</summary>
+On GitHub, choose **Code → HTTPS** and copy the clone URL. In Terminal, run these commands, replacing `REPOSITORY_URL` with that URL. If you already have a Git checkout, start in its root directory.
+
+```sh
+git clone REPOSITORY_URL Outpost
+cd Outpost
+```
 
 ### 1. Build the Mac app
 
-Use an Apple silicon Mac running macOS 14 or later with a compatible full Xcode installation. We use Xcode 27.2 for the iOS 27.1 SDK APIs. You'll also need Git, Node.js 18 or later and npm. Run `codex login` if you haven't signed in yet.
+The [build script](Outpost/scripts/build-menubar-release.sh) uses a **Developer ID Application** certificate if exactly one is available. If you have several, set `OUTPOST_SIGN_IDENTITY` to the fingerprint of the one you want. For a local build without Developer ID, run this first in the same Terminal window. macOS may ask for permissions again after updates.
 
-From the repository root, run **one** of the following commands. The [build script](Outpost/scripts/build-menubar-release.sh) creates the output directory, so choose a fresh name if `output` already exists.
+```sh
+export OUTPOST_SIGN_IDENTITY=-
+```
+
+Run **one** of the following commands. The script creates a new output directory. If `output` already exists, use a fresh name here and in step 3.
 
 **Chat, Git and project access**
 
@@ -70,8 +83,6 @@ OUTPOST_INCLUDE_TERMINAL=1 Outpost/scripts/build-menubar-release.sh output
 
 The terminal build fetches a pinned Ghostty source revision. If Zig isn’t on your path, set `ZIG` to the absolute path of the 0.17.0 executable. Including the helper leaves shell access off until you explicitly allow it after pairing.
 
-The script automatically selects a unique **Developer ID Application** identity. If you have several, set `OUTPOST_SIGN_IDENTITY` to the desired certificate fingerprint. For a temporary local build without Developer ID, prefix the build command with `OUTPOST_SIGN_IDENTITY=-`. Ad hoc builds may trigger fresh macOS permission prompts after updates. Mac signing is separate from iPhone provisioning.
-
 ### 2. Install the iPhone app
 
 1. Open `Outpost/Outpost.xcodeproj` in Xcode. Select the **Outpost** scheme.
@@ -82,11 +93,23 @@ If signing fails, check the provisioning error for **both** targets. A team that
 
 ### 3. Open Outpost
 
-For a fresh install, move `output/OutpostMenuBar.app` into **Applications** and open it. Leave the app there so Outpost can start at login. Follow [Pair your iPhone](#pair-your-iphone).
+For a fresh install, move `output/OutpostMenuBar.app` into **Applications** and open it. Leave the app there so Outpost can start at login.
 
 If setup finds an existing installation, use the original app to manage your pairing. Don't delete its settings or start a second copy.
 
-</details>
+## Pair your iPhone
+
+1. Open Outpost on your Mac. In the menu bar, choose the Wi-Fi or Ethernet connection that reaches your iPhone and click **Start Outpost**.
+2. Choose **At home**, then **Pair iPhone**. In Outpost on your iPhone, tap **Scan QR Code** and scan the code on your Mac. Allow camera and Local Network access when prompted. Keep the code private.
+3. Check that the Mac menu shows **Direct Wi-Fi**. Open a project on the phone and ask Codex to summarize its README.
+
+**Before leaving home**, choose **Project folders → Add project folder…** on the Mac. Select a project you use, approve any folder prompts and click **Check again**. Outpost checks read access at startup. This list doesn't limit which folders Codex can use.
+
+## What pairing allows
+
+The Mac companion runs the bridge and relay locally. After pairing, the iPhone and bridge encrypt messages end to end. The relay can see connection metadata and handshake messages. Codex still sends requests to your configured model provider.
+
+Keep the QR code private. Anyone who scans a valid code can pair a phone and use Codex with the access it has on your Mac. The phone remembers the Mac for future connections. [Terminal access](#use-the-terminal) requires separate permission and lets the phone run shell commands as your Mac user.
 
 ## Use Outpost away from home
 
