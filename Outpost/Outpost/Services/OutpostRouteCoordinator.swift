@@ -12,6 +12,28 @@ struct PairingReachabilityError: LocalizedError {
     }
 }
 
+// A successful promotion can still drop immediately. Retain the failure history
+// until ten minutes after the retry window opens, even across reconnects.
+struct DirectRouteBackoff {
+    let macID: String
+    private let seconds: Int
+    private let retryAt: ContinuousClock.Instant
+
+    init(macID: String, previous: Self?, now: ContinuousClock.Instant = .now) {
+        self.macID = macID
+        if let previous, previous.macID == macID, now < previous.retryAt.advanced(by: .seconds(600)) {
+            seconds = min(previous.seconds * 2, 300)
+        } else {
+            seconds = 30
+        }
+        retryAt = now.advanced(by: .seconds(seconds))
+    }
+
+    func blocksUpgrade(to id: String, now: ContinuousClock.Instant = .now) -> Bool {
+        macID == id && now < retryAt
+    }
+}
+
 @MainActor
 final class OutpostRouteCoordinator {
     private let discovery = OutpostRouteDiscovery()
@@ -25,16 +47,15 @@ final class OutpostRouteCoordinator {
 
     private var activeEndpoint: NWEndpoint?
 
-    // A successful probe cannot prove that a promoted connection will stay up.
-    // Keep the recovered saved socket instead of repeatedly replacing it after cooldown.
-    private var fallbackMacID: String?
+    private var backoff: DirectRouteBackoff?
 
     func allowUpgrade() {
-        fallbackMacID = nil
+        backoff = nil
+        lastFailure.removeAll()
     }
 
     func connectedDirectly(to endpoint: NWEndpoint) {
-        allowUpgrade()
+        lastFailure[endpoint] = nil
         activeEndpoint = endpoint
     }
 
@@ -45,7 +66,7 @@ final class OutpostRouteCoordinator {
     }
 
     func lostDirectRoute(macID: String?) {
-        fallbackMacID = macID
+        backoff = macID.map { DirectRouteBackoff(macID: $0, previous: backoff) }
         if let activeEndpoint { lastFailure[activeEndpoint] = .now }
         activeEndpoint = nil
         stop()
@@ -65,8 +86,7 @@ final class OutpostRouteCoordinator {
     func observe(_ service: CodexService) {
         guard service.routePromotionID == nil, !service.isRequestingWiFi else { return }
         guard service.canDiscoverDirectRoute, !service.isDirectWiFiSession else { stop(); return }
-        // Keep watching while locked to a recovered route. Only losing Wi-Fi
-        // and joining again (or an explicit retry) releases the fallback.
+        // A new Wi-Fi network can be tried without waiting for the previous one.
         discovery.onWiFiUnavailable = { [weak self] in self?.allowUpgrade() }
         if !browsing {
             browsing = true
@@ -83,8 +103,7 @@ final class OutpostRouteCoordinator {
     }
 
     private func scheduleUpgrade(_ service: CodexService) {
-        guard fallbackMacID != service.currentTrustedMacRecord?.macDeviceId,
-              upgrade == nil, service.isConnected, !service.isDirectWiFiSession, !endpoints.isEmpty else { return }
+        guard upgrade == nil, service.isConnected, !service.isDirectWiFiSession, !endpoints.isEmpty else { return }
         let intent = generation
         upgrade = Task { [weak self, weak service] in
             guard let self, let service else { return }
@@ -100,7 +119,7 @@ final class OutpostRouteCoordinator {
     func connect(_ service: CodexService, replacing: Bool) async -> Bool {
         guard !service.isRequestingWiFi, service.routePromotionID == nil,
               service.canDiscoverDirectRoute, let mac = service.currentTrustedMacRecord,
-              !replacing || fallbackMacID != mac.macDeviceId,
+              !replacing || backoff?.blocksUpgrade(to: mac.macDeviceId) != true,
               service.isConnected == replacing, !service.isConnecting, !service.isDirectWiFiSession,
               !endpoints.isEmpty, prepared == nil else { return false }
         let intent = generation
@@ -124,7 +143,9 @@ final class OutpostRouteCoordinator {
                 try await service.commitDirectRoute(candidate, replacing: replacing)
             } catch {
                 // Authentication can retire the incumbent even if resume then fails.
-                if replacing, generation == intent { fallbackMacID = mac.macDeviceId }
+                if replacing, generation == intent {
+                    backoff = DirectRouteBackoff(macID: mac.macDeviceId, previous: backoff)
+                }
                 throw error
             }
             guard generation == intent else { return false }

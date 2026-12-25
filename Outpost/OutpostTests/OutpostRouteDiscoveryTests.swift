@@ -5,6 +5,24 @@ import XCTest
 
 @MainActor
 final class OutpostRouteDiscoveryTests: XCTestCase {
+    func testDirectUpgradeBackoffIsBoundedAndSpecificToTheMac() {
+        var now = ContinuousClock.now
+        var previous: DirectRouteBackoff?
+        for delay in [30, 60, 120, 240, 300, 300] {
+            let failure = DirectRouteBackoff(macID: "home", previous: previous, now: now)
+            XCTAssertFalse(failure.blocksUpgrade(to: "other", now: now))
+            now = now.advanced(by: .seconds(delay))
+            XCTAssertTrue(failure.blocksUpgrade(to: "home", now: now.advanced(by: .milliseconds(-1))))
+            XCTAssertFalse(failure.blocksUpgrade(to: "home", now: now))
+            previous = failure
+        }
+
+        now = now.advanced(by: .seconds(600))
+        let reset = DirectRouteBackoff(macID: "home", previous: previous, now: now)
+        XCTAssertTrue(reset.blocksUpgrade(to: "home", now: now.advanced(by: .seconds(29))))
+        XCTAssertFalse(reset.blocksUpgrade(to: "home", now: now.advanced(by: .seconds(30))))
+    }
+
     func testLateEchoGraceIsBoundedByOriginalChallengeStart() {
         XCTAssertEqual(RouteEchoPolicy.graceSleep(elapsed: .milliseconds(1500), path: .stable, waking: false),
                        .milliseconds(200))
