@@ -236,6 +236,7 @@ struct TurnView: View {
                     viewModel.clearComposerAutocomplete()
                 }
             )
+        .dismissGoalOnOutsideTap()
         .modifier(inlineTerminal)
         // The expanded terminal clips the conversation and its composer.
         .safeAreaInset(edge: .bottom, spacing: 0) {

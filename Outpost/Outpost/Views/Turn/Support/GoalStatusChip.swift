@@ -29,11 +29,7 @@ struct GoalStatusChip: View {
 
             Button {
                 HapticFeedback.shared.triggerImpactFeedback(style: .light)
-                let nextExpansionState = !isExpanded
-                withAnimation(.spring(response: 0.28, dampingFraction: 0.88)) {
-                    isExpanded = nextExpansionState
-                }
-                onExpansionChange(nextExpansionState)
+                setExpanded(!isExpanded)
             } label: {
                 GlassStatusPill {
                     OutpostIcon.image(
@@ -56,6 +52,9 @@ struct GoalStatusChip: View {
             .accessibilityLabel("Goal \(goal.status.displayLabel), \(elapsedText(now: Date()))")
             .accessibilityHint(isExpanded ? "Collapses goal details" : "Expands goal details")
         }
+        .anchorPreference(key: ExpandedGoalPreference.self, value: .bounds) { bounds in
+            isExpanded ? ExpandedGoalPreference.Presentation(bounds: bounds, dismiss: { setExpanded(false) }) : nil
+        }
         .onChange(of: goal) { _, _ in
             observedAt = Date()
         }
@@ -69,6 +68,13 @@ struct GoalStatusChip: View {
         } message: {
             Text("Codex stops pursuing the objective and forgets its progress accounting.")
         }
+    }
+
+    private func setExpanded(_ expanded: Bool) {
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.88)) {
+            isExpanded = expanded
+        }
+        onExpansionChange(expanded)
     }
 
     private var detailCard: some View {
@@ -181,3 +187,36 @@ struct GoalStatusChip: View {
     .padding()
 }
 #endif
+
+// Resolve the chip's position above the scrolling carousel so the dismissal
+// surface covers the conversation while leaving the goal controls accessible.
+private struct ExpandedGoalPreference: PreferenceKey {
+    struct Presentation {
+        let bounds: Anchor<CGRect>
+        let dismiss: () -> Void
+    }
+
+    static var defaultValue: Presentation? { nil }
+
+    static func reduce(value: inout Presentation?, nextValue: () -> Presentation?) {
+        value = nextValue() ?? value
+    }
+}
+
+extension View {
+    func dismissGoalOnOutsideTap() -> some View {
+        overlayPreferenceValue(ExpandedGoalPreference.self) { presentation in
+            if let presentation {
+                GeometryReader { proxy in
+                    Color.clear
+                        .contentShape(Path { path in
+                            path.addRect(CGRect(origin: .zero, size: proxy.size))
+                            path.addRect(proxy[presentation.bounds])
+                        }, eoFill: true)
+                        .onTapGesture(perform: presentation.dismiss)
+                        .accessibilityHidden(true)
+                }
+            }
+        }
+    }
+}
