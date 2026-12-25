@@ -752,9 +752,6 @@ struct ContentView: View {
             onOpenDevicesSettings: {
                 openDevicesSettingsFromSidebar()
             },
-            onOpenTerminal: {
-                openTerminalFromSidebar(preferredWorkingDirectory: nil)
-            },
             onOpenNewChatDraft: { source, preferredProjectPath, preferredRuntimeProvider, projectID in
                 openNewChatDraftFromSidebar(
                     source: source,
@@ -1465,11 +1462,6 @@ struct ContentView: View {
     }
 
     private func openTerminal(preferredWorkingDirectory: String?) {
-        appendTerminalNavigationRoute(preferredWorkingDirectory: preferredWorkingDirectory)
-    }
-
-    private func openTerminalFromSidebar(preferredWorkingDirectory: String?) {
-        if !shouldPresentSidebarAsNavigation && !hasRoomForSidebar { closeSidebar() }
         appendTerminalNavigationRoute(preferredWorkingDirectory: preferredWorkingDirectory)
     }
 

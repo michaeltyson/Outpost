@@ -10,7 +10,7 @@
 //          project / chat list, swapped for a status chip + a centered
 //          connect/reconnect/scan-QR card when the relay is offline and no
 //          cached chats exist. Bottom: SidebarBottomActionBar hosting the Search
-//          Chats capsule plus icon-only Terminal and Chat circles; focusing
+//          Chats capsule plus the New Chat button; focusing
 //          search lifts the bar above the keyboard via the safe-area inset.
 // Layer: View
 // Exports: SidebarView
@@ -38,7 +38,6 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
     let onClose: () -> Void
     let onOpenSettings: () -> Void
     let onOpenDevicesSettings: () -> Void
-    let onOpenTerminal: () -> Void
     let onOpenNewChatDraft: (NewChatDraftSource, String?, CodexRuntimeProvider?, String?) -> Void
     let onNewChatCreationStateChange: (Bool) -> Void
     let onOpenThread: (CodexThread) -> Void
@@ -380,12 +379,6 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
         onOpenSettings()
     }
 
-    private func openTerminal() {
-        searchText = ""
-        isSearchActive = false
-        onOpenTerminal()
-    }
-
     // Clears sidebar-only input state before navigation so full-width search mode cannot hold the drawer open.
     private func prepareSidebarForChatNavigation() {
         searchText = ""
@@ -557,7 +550,7 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
 
     // Wraps the thread list with the bottom action bar. `safeAreaInset` keeps
     // the glass controls in the hit-test tree; `safeAreaBar` could render the
-    // iOS 26 bar while dropping taps from the Terminal pill inside the drawer.
+    // iOS 26 bar while dropping taps from the New Chat button inside the drawer.
     @ViewBuilder
     private var threadListWithBottomBar: some View {
         if shouldShowConnectionEmptyState {
@@ -720,8 +713,7 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
             isSearchActive: $isSearchActive,
             isChatEnabled: canCreateThread,
             isCreatingThread: isCreatingThread,
-            onTapChat: handleNewChatButtonTap,
-            onTapTerminal: openTerminal
+            onTapChat: handleNewChatButtonTap
         )
     }
 
@@ -732,7 +724,6 @@ struct SidebarView<ConnectionEmptyStatePanel: View, ConnectionEmptyStateFooter: 
             onNewChat: handleNewChatButtonTap,
             onQuickChat: handleQuickChatTap,
             onNewProject: handleNewProjectTap,
-            onOpenTerminal: openTerminal,
             onOpenConnections: onOpenDevicesSettings,
             onOpenSettings: openSettings
         )

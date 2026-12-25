@@ -2,7 +2,7 @@
 // FILE: SidebarFloatingSettingsButton.swift
 // Purpose: Floating shortcuts used to open top-level sidebar destinations.
 // Layer: View Component
-// Exports: SidebarFloatingSettingsButton, SidebarFloatingMacsButton, SidebarFloatingTerminalButton, SidebarComputerConnectionStatusView
+// Exports: SidebarFloatingSettingsButton, SidebarFloatingMacsButton, SidebarComputerConnectionStatusView
 
 import SwiftUI
 
@@ -50,23 +50,6 @@ struct SidebarFloatingMacsButton: View {
             accessibilityLabel: "My Devices",
             action: action
         )
-    }
-}
-
-struct SidebarFloatingTerminalButton: View {
-    let colorScheme: ColorScheme
-    let action: () -> Void
-
-    var body: some View {
-        HapticButton(hapticStyle: .medium, action: action) {
-            OutpostIcon.image(systemName: "terminal.fill", size: 17, weight: .semibold)
-                .foregroundStyle(colorScheme == .dark ? Color.white : Color.black)
-                .frame(width: 44, height: 44)
-                .adaptiveGlass(.regular, in: Circle())
-        }
-        .buttonStyle(.plain)
-        .contentShape(Circle())
-        .accessibilityLabel("Terminal")
     }
 }
 

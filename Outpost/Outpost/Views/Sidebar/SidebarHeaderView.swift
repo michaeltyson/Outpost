@@ -21,7 +21,6 @@ struct SidebarOverflowMenuActions {
     var onNewChat: () -> Void
     var onQuickChat: () -> Void
     var onNewProject: () -> Void
-    var onOpenTerminal: () -> Void
     var onOpenConnections: () -> Void
     var onOpenSettings: () -> Void
 }
@@ -273,7 +272,6 @@ struct SidebarHeaderView: View {
             onNewChat: {},
             onQuickChat: {},
             onNewProject: {},
-            onOpenTerminal: {},
             onOpenConnections: {},
             onOpenSettings: {}
         ),
