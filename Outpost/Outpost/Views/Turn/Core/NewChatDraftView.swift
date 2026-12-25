@@ -196,6 +196,14 @@ struct NewChatDraftView: View {
                         action: openDraftTerminal
                     )
                 }
+            } else if #available(iOS 27.0, *) {
+                if hasSelectedProject {
+                    ToolbarItem(placement: .topBarTrailing) { draftGitActionsButton }
+                }
+                ToolbarOverflowMenu {
+                    TurnThreadActionRows(actions: draftThreadActions)
+                        .disabled(areDraftToolbarActionsDisabled)
+                }
             } else if hasSelectedProject {
                 if #available(iOS 26.0, *) {
                     ToolbarItem(placement: .topBarTrailing) {

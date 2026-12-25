@@ -186,18 +186,28 @@ struct TurnToolbarContent: ToolbarContent {
             }
         }
 
-        // Order: git actions sit closest to the title, the ellipsis thread-
-        // actions menu trails after them.
-        //
-        // iOS 26: emit two adjacent ToolbarItems with no ToolbarSpacer so the
-        // system merges them into a single shared glass capsule. Wrapping both
-        // buttons inside ONE ToolbarItem (e.g. via TurnToolbarActionCluster)
-        // breaks the inner UIKit ellipsis button — iOS 26 treats the HStack
-        // as a single control and the UIButton's menu/hit-testing regresses.
-        //
-        // iOS < 26: the system does not auto-merge adjacent ToolbarItems, so
-        // TurnToolbarActionCluster renders both buttons inside a single shared
-        // material capsule.
+        // Give the system overflow menu the actions directly so it doesn't
+        // collapse a second ellipsis menu into a submenu on narrow screens.
+        if #available(iOS 27.0, *) {
+            if showsGitActions {
+                ToolbarItem(placement: .topBarTrailing) { gitButton }
+            }
+            if showsThreadActions {
+                ToolbarOverflowMenu {
+                    TurnThreadActionRows(actions: threadActions)
+                        .disabled(isThreadActionLoading)
+                }
+            }
+        } else {
+            legacyActions(threadActions, isThreadActionLoading: isThreadActionLoading)
+        }
+    }
+
+    @ToolbarContentBuilder
+    private func legacyActions(
+        _ threadActions: [TurnThreadActionMenuItem],
+        isThreadActionLoading: Bool
+    ) -> some ToolbarContent {
         if showsGitActions, showsThreadActions {
             if #available(iOS 26.0, *) {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -344,6 +354,29 @@ struct TurnToolbarActionCluster: View {
     private static let minHeight: CGFloat = 36
 }
 
+struct TurnThreadActionRows: View {
+    let actions: [TurnThreadActionMenuItem]
+
+    var body: some View {
+        ForEach(actions.indices, id: \.self) { index in
+            let action = actions[index]
+            Button {
+                HapticFeedback.shared.triggerImpactFeedback(style: .light)
+                action.handler()
+            } label: {
+                Label {
+                    Text(action.title)
+                } icon: {
+                    if let image = action.icon.uiImage {
+                        Image(uiImage: image)
+                    }
+                }
+            }
+            .disabled(!action.isEnabled)
+        }
+    }
+}
+
 struct TurnThreadActionsMenuButton: View {
     let isLoading: Bool
     var isEnabled: Bool = true
@@ -358,28 +391,19 @@ struct TurnThreadActionsMenuButton: View {
                     .contentShape(Circle())
                     .adaptiveToolbarItem(if: usesToolbarChrome, in: Circle())
             } else {
-                UIKitThreadActionsToolbarButton(
-                    isEnabled: isEnabled,
-                    actions: actions,
-                    triggerImage: Self.triggerImage
-                )
-                .frame(width: Self.triggerIconSize, height: Self.triggerIconSize)
-                .padding(.vertical, 4)
-                .frame(minWidth: Self.minToolbarButtonSize, minHeight: Self.minToolbarButtonSize)
-                .contentShape(Circle())
+                Menu {
+                    TurnThreadActionRows(actions: actions)
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .frame(minWidth: 32, minHeight: 32)
+                        .contentShape(Rectangle())
+                }
                 .adaptiveToolbarItem(if: usesToolbarChrome, in: Circle())
             }
         }
         .opacity(isEnabled ? 1 : 0.45)
         .disabled(!isEnabled)
         .accessibilityLabel("Thread actions")
-    }
-
-    private static let triggerIconSize: CGFloat = 24
-    private static let minToolbarButtonSize: CGFloat = 28
-
-    private static var triggerImage: UIImage {
-        UIImage(systemName: "ellipsis") ?? UIImage()
     }
 }
 
@@ -402,77 +426,6 @@ struct TurnThreadActionMenuItem {
     let icon: Icon
     var isEnabled: Bool = true
     let handler: () -> Void
-
-    func uiAction() -> UIAction {
-        let attributes: UIMenuElement.Attributes = isEnabled ? [] : .disabled
-        return UIAction(
-            title: title,
-            image: icon.uiImage,
-            attributes: attributes
-        ) { _ in
-            guard isEnabled else { return }
-            HapticFeedback.shared.triggerImpactFeedback(style: .light)
-            handler()
-        }
-    }
-}
-
-private struct UIKitThreadActionsToolbarButton: UIViewRepresentable {
-    let isEnabled: Bool
-    let actions: [TurnThreadActionMenuItem]
-    let triggerImage: UIImage
-
-    func makeCoordinator() -> Coordinator {
-        Coordinator(actions: actions)
-    }
-
-    func makeUIView(context: Context) -> UIButton {
-        var config = UIButton.Configuration.plain()
-        config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0)
-
-        let button = UIButton(configuration: config)
-        button.showsMenuAsPrimaryAction = true
-        button.tintColor = .label
-        button.accessibilityLabel = "Thread actions"
-        button.setContentHuggingPriority(.required, for: .horizontal)
-        button.setContentHuggingPriority(.required, for: .vertical)
-        button.setContentCompressionResistancePriority(.required, for: .horizontal)
-        button.setContentCompressionResistancePriority(.required, for: .vertical)
-
-        let coordinator = context.coordinator
-        button.menu = UIMenu(children: [
-            UIDeferredMenuElement.uncached { [weak coordinator] completion in
-                completion(coordinator?.makeMenu().children ?? [])
-            },
-        ])
-        return button
-    }
-
-    func updateUIView(_ button: UIButton, context: Context) {
-        var config = button.configuration ?? UIButton.Configuration.plain()
-        config.image = triggerImage.withRenderingMode(.alwaysTemplate)
-        button.configuration = config
-        button.isEnabled = isEnabled
-        button.accessibilityLabel = "Thread actions"
-        context.coordinator.actions = actions
-    }
-
-    final class Coordinator {
-        var actions: [TurnThreadActionMenuItem]
-
-        init(actions: [TurnThreadActionMenuItem]) {
-            self.actions = actions
-        }
-
-        // Builds fresh rows at presentation time so disabled/loading state stays current.
-        func makeMenu() -> UIMenu {
-            AppMenuPresentation.style(UIMenu(
-                title: "",
-                options: [.displayInline],
-                children: actions.map { $0.uiAction() }
-            ))
-        }
-    }
 }
 
 struct TurnThreadPathSheet: View {
